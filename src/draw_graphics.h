@@ -8,7 +8,7 @@ template <int Height, int Width> class DrawGraphics {
 public:
     static void putPixelData(FrameBuffer<Height, Width>* buffer,
                              const PixelData* pixelData,
-                             int16_t xDest, int16_t yDest,
+                             int16_t xDstStart, int16_t yDstStart,
                              bool transparent=true);
 };
 
@@ -16,28 +16,29 @@ public:
 template <int Height, int Width>
 void DrawGraphics<Height, Width>::putPixelData(FrameBuffer<Height, Width>* buffer,
                                                const PixelData* pixelData,
-                                               int16_t xDestStart, int16_t yDestStart,
+                                               int16_t xDstStart, int16_t yDstStart,
                                                bool transparent)
 
 {
-    for (int16_t ySrc=0; ySrc<pixelData->height; ySrc++) {
-        int16_t y = yDestStart + ySrc;
-        if (y<0)
+    for (int16_t ySrc2=0; ySrc2<pixelData->height * 2; ySrc2++) {
+        int16_t yDst = yDstStart + ySrc2;
+        int16_t ySrc = ySrc2 / 2;
+        if (yDst<0)
             continue;
-        if (y>=Height)
+        if (yDst>=Height)
             break;
             
         for (int16_t xSrc=0; xSrc<pixelData->width; xSrc++) {
-            int16_t x = xDestStart + xSrc;
-            if (x<0)
+            int16_t xDst = xDstStart + xSrc;
+            if (xDst<0)
                 continue;
-            if (x>=Width)
+            if (xDst>=Width)
                 break;
 
             uint8_t color = pixelData->getPixel(xSrc, ySrc);
             if (transparent && color==0)
                 continue;
-            buffer->setPixel(x, y, color);
+            buffer->setPixel(xDst, yDst, color);
         }
     }
 }
