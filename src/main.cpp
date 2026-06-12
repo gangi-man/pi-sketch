@@ -124,9 +124,9 @@ int main() {
         RotarySwitchRight.setValue(0);
 
         if (ButtonEnter.check()) {
-            PiSketchpad.buffer()->clear(DefaultColor);
+            //PiSketchpad.buffer()->clear(DefaultColor);
             DrawGraphics<Video::Height, Video::Width>::putPixelData(PiSketchpad.buffer(),
-                                                                    &PixelData_testface_png,
+                                                                    &PixelData_testface1_png,
                                                                     100, 100
                 );
                                                                     

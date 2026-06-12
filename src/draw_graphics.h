@@ -20,9 +20,8 @@ void DrawGraphics<Height, Width>::putPixelData(FrameBuffer<Height, Width>* buffe
                                                bool transparent)
 
 {
-    for (int16_t ySrc2=0; ySrc2<pixelData->height * 2; ySrc2++) {
-        int16_t yDst = yDstStart + ySrc2;
-        int16_t ySrc = ySrc2 / 2;
+    for (int16_t ySrc=0; ySrc<pixelData->height; ySrc++) {
+        int16_t yDst = yDstStart + ySrc;
         if (yDst<0)
             continue;
         if (yDst>=Height)
