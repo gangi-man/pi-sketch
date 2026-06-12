@@ -4,7 +4,8 @@
 
 
 class Sketchpad {
-    FrameBuffer<Video::Height, Video::Width> m_buffer;
+    FrameBuffer<Video::Width, Video::Height> m_buffer;
+    FrameBuffer<Video::Width, Video::Height> m_topBuffer;
 
     uint8_t m_color;
     int16_t m_x;
@@ -12,7 +13,7 @@ class Sketchpad {
 
 public:
     Sketchpad();
-    FrameBuffer<Video::Height, Video::Width>* buffer() { return &m_buffer; }
+    FrameBuffer<Video::Width, Video::Height>* buffer() { return &m_buffer; }
 
     void move(int16_t dx, int16_t dy);
 };

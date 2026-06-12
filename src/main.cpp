@@ -125,7 +125,7 @@ int main() {
 
         if (ButtonEnter.check()) {
             //PiSketchpad.buffer()->clear(DefaultColor);
-            DrawGraphics<Video::Height, Video::Width>::putPixelData(PiSketchpad.buffer(),
+            DrawGraphics<Video::Width, Video::Height>::putPixelData(PiSketchpad.buffer(),
                                                                     &PixelData_testface1_png,
                                                                     100, 100
                 );

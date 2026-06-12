@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
 
-template<int HEIGHT, int WIDTH> class FrameBuffer {
+template<int WIDTH, int HEIGHT> class FrameBuffer {
     static bool gradation_table_init;
     static uint8_t gradation_table_x[WIDTH];
     static uint8_t gradation_table_y[HEIGHT];
@@ -21,17 +21,17 @@ public:
 };
 
 
-template<int HEIGHT, int WIDTH>
-bool FrameBuffer<HEIGHT, WIDTH>::gradation_table_init = false;
+template<int WIDTH, int HEIGHT>
+bool FrameBuffer<WIDTH, HEIGHT>::gradation_table_init = false;
 
-template<int HEIGHT, int WIDTH>
-    uint8_t FrameBuffer<HEIGHT, WIDTH>::gradation_table_x[WIDTH] = {};
+template<int WIDTH, int HEIGHT>
+uint8_t FrameBuffer<WIDTH, HEIGHT>::gradation_table_x[WIDTH] = {};
 
-template<int HEIGHT, int WIDTH>
-    uint8_t FrameBuffer<HEIGHT, WIDTH>::gradation_table_y[HEIGHT] = {};
+template<int WIDTH, int HEIGHT>
+uint8_t FrameBuffer<WIDTH, HEIGHT>::gradation_table_y[HEIGHT] = {};
 
-template<int HEIGHT, int WIDTH>
-void FrameBuffer<HEIGHT, WIDTH>::initialize_gradation_table()
+template<int WIDTH, int HEIGHT>
+void FrameBuffer<WIDTH, HEIGHT>::initialize_gradation_table()
 {
     if (gradation_table_init)
         return;
@@ -44,33 +44,33 @@ void FrameBuffer<HEIGHT, WIDTH>::initialize_gradation_table()
     gradation_table_init = true;
 }
 
-template<int HEIGHT, int WIDTH>
-FrameBuffer<HEIGHT, WIDTH>::FrameBuffer()
+template<int WIDTH, int HEIGHT>
+FrameBuffer<WIDTH, HEIGHT>::FrameBuffer()
 {
     clear(0x00);
 }
 
-template<int HEIGHT, int WIDTH>
-void FrameBuffer<HEIGHT, WIDTH>::setPixel(uint16_t x, uint16_t y, uint8_t color)
+template<int WIDTH, int HEIGHT>
+void FrameBuffer<WIDTH, HEIGHT>::setPixel(uint16_t x, uint16_t y, uint8_t color)
 {
     m_buffer[y][x] = color;
 }
 
-template<int HEIGHT, int WIDTH>
-uint8_t FrameBuffer<HEIGHT, WIDTH>::getPixel(uint16_t x, uint16_t y)
+template<int WIDTH, int HEIGHT>
+uint8_t FrameBuffer<WIDTH, HEIGHT>::getPixel(uint16_t x, uint16_t y)
 {
     return m_buffer[y][x];
 }
 
-template<int HEIGHT, int WIDTH>
-void FrameBuffer<HEIGHT, WIDTH>::copyScanline(uint8_t* scanline, uint16_t y)
+template<int WIDTH, int HEIGHT>
+void FrameBuffer<WIDTH, HEIGHT>::copyScanline(uint8_t* scanline, uint16_t y)
 {
     for (uint16_t x = 0; x<WIDTH; x++)
         *scanline++ = m_buffer[y][x];
 }
 
-template<int HEIGHT, int WIDTH>
-void FrameBuffer<HEIGHT, WIDTH>::clear(uint8_t color)
+template<int WIDTH, int HEIGHT>
+void FrameBuffer<WIDTH, HEIGHT>::clear(uint8_t color)
 {
     for (uint16_t y=0; y<HEIGHT; y++)
         for (uint16_t x=0; x<WIDTH; x++)
