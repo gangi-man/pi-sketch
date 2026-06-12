@@ -24,5 +24,5 @@ void Sketchpad::move(int16_t dx, int16_t dy)
         m_y = Video::Height - 5; // FIXME vsync issue
 
     m_buffer.setPixel(m_x, m_y, 0xe0);
-    m_buffer.setPixel(m_x, m_y+1, 0xe0);
+    // m_buffer.setPixel(m_x, m_y+1, 0xe0);
 }

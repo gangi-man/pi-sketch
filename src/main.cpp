@@ -18,6 +18,8 @@
 #include "draw_graphics.h"
 #include "button.h"
 #include "rotary_encoder.h"
+
+#include "mode_base.h"
 #include "sketchpad.h"
 
 #include "pixel_data.h"
@@ -96,7 +98,7 @@ void update_scanlines()
         PiSketchpad.buffer()->copyScanline(line_buffer, y);
         scanline = line_buffer;
         queue_add_blocking_u32(&dvi0.q_colour_valid, &scanline);
-        y = (y + 1) % Video::Height;
+        //y = (y + 1) % Video::Height;
         while (queue_try_remove_u32(&dvi0.q_colour_free, &scanline)) {
         }
     }
@@ -106,7 +108,6 @@ int main() {
     stdio_init_all();
     initialize_dvi();
     initialize_switches();
-
     
     const uint8_t DefaultColor = 0x1c;
 
@@ -115,11 +116,10 @@ int main() {
     PiSketchpad.buffer()->clear(DefaultColor);
     while(true) {
         update_scanlines();
-        wait_until_last_scanline();
+        // wait_until_last_scanline();
 
         PiSketchpad.move(RotarySwitchLeft.getValue(),
-                         -2*RotarySwitchRight.getValue());
-
+                         -RotarySwitchRight.getValue());
         RotarySwitchLeft.setValue(0);
         RotarySwitchRight.setValue(0);
 

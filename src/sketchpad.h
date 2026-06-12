@@ -5,7 +5,7 @@
 
 class Sketchpad {
     FrameBuffer<Video::Width, Video::Height> m_buffer;
-    FrameBuffer<Video::Width, Video::Height> m_topBuffer;
+    // FrameBuffer<Video::Width, Video::Height> m_topBuffer;
 
     uint8_t m_color;
     int16_t m_x;
