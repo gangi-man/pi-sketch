@@ -9,8 +9,8 @@ struct PixelData {
     uint8_t getPixel(uint16_t x, uint16_t y) const {
         if ((x<0) || (x>=width) ||
             (y<0) || (y>=height))
-            return 0;
-
+            return 0xe0;
+        
         return pixels[y*width + x];
     }
 };

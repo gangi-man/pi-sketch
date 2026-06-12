@@ -129,7 +129,6 @@ int main() {
                                                                     &PixelData_testface1_png,
                                                                     100, 100
                 );
-                                                                    
         }
 
         if (ButtonDismiss.check())

@@ -69,7 +69,7 @@ inline const uint8_t PixelDataPixels_testdayo_png[] = {
 
 inline const PixelData PixelData_testdayo_png = {
     .width = 64,
-    .height = 32,
+    .height = 64,
     .pixels = PixelDataPixels_testdayo_png
     };
 
@@ -257,7 +257,7 @@ inline const uint8_t PixelDataPixels_testface_png[] = {
 
 inline const PixelData PixelData_testface_png = {
     .width = 100,
-    .height = 89,
+    .height = 178,
     .pixels = PixelDataPixels_testface_png
     };
 
@@ -467,7 +467,7 @@ inline const uint8_t PixelDataPixels_testface1_png[] = {
 
 inline const PixelData PixelData_testface1_png = {
     .width = 100,
-    .height = 100,
+    .height = 200,
     .pixels = PixelDataPixels_testface1_png
     };
 
