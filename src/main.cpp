@@ -15,9 +15,12 @@
 
 #include "video_configuration.h"
 #include "buffer.h"
+#include "draw_graphics.h"
 #include "button.h"
 #include "rotary_encoder.h"
 #include "sketchpad.h"
+
+#include "pixel_data.h"
 
 
 #define VREG_VSEL VREG_VOLTAGE_1_20
@@ -107,6 +110,8 @@ int main() {
     
     const uint8_t DefaultColor = 0x1c;
 
+    printf("test: %dx%d\r\n", PixelData_testface_png.width, PixelData_testface_png.height);
+
     PiSketchpad.buffer()->clear(DefaultColor);
     while(true) {
         update_scanlines();
@@ -118,8 +123,10 @@ int main() {
         RotarySwitchLeft.setValue(0);
         RotarySwitchRight.setValue(0);
 
-        if (ButtonEnter.check())
+        if (ButtonEnter.check()) {
             PiSketchpad.buffer()->clear(DefaultColor);
+            DrawGraphics<Video::Height, Video::Width>::putPixelData(PiSketchpad.buffer(), &PixelData_testface_png);
+        }
 
         if (ButtonDismiss.check())
             ;

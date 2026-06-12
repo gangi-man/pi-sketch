@@ -76,4 +76,3 @@ void FrameBuffer<HEIGHT, WIDTH>::clear(uint8_t color)
         for (uint16_t x=0; x<WIDTH; x++)
             m_buffer[y][x] = color;
 }
-
