@@ -19,15 +19,17 @@
 #include "button.h"
 #include "rotary_encoder.h"
 
-#include "mode_base.h"
+#include "mode_sketchpad.h"
 #include "sketchpad.h"
 
 #include "pixel_data.h"
 
-
 #define VREG_VSEL VREG_VOLTAGE_1_20
 #define DVI_TIMING dvi_timing_640x480p_60hz
 
+FrameBuffer<Video::Width, Video::Height> FrameBufferBack;
+
+ModeSketch ModeSketchInstance;
 
 Button ButtonDismiss(20);
 Button ButtonEnter(26);
@@ -81,13 +83,14 @@ void initialize_dvi()
 
 void initialize_switches()
 {
+    ModeSketchInstance.initialize(0, &FrameBufferBack);
+    
     RotarySwitchLeft.initialize();
     RotarySwitchRight.initialize();
 
     ButtonDismiss.initialize();
     ButtonEnter.initialize();
 }
-
 
 void update_scanlines()
 {
@@ -116,7 +119,7 @@ int main() {
     PiSketchpad.buffer()->clear(DefaultColor);
     while(true) {
         update_scanlines();
-        // wait_until_last_scanline();
+        wait_until_last_scanline();
 
         PiSketchpad.move(RotarySwitchLeft.getValue(),
                          -RotarySwitchRight.getValue());

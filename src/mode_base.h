@@ -1,25 +1,37 @@
 #pragma once
+#include <stdint.h>
 #include "video_configuration.h"
 #include "buffer.h"
 
 
 class ModeBase {
-    /*
+private:
     FrameBuffer<Video::Width, Video::Height>* m_fgBuffer;
     FrameBuffer<Video::Width, Video::Height>* m_bgBuffer;
-
     bool m_fgBufferOn;
     bool m_bgBufferOn;
+    
+protected:
+    int16_t m_cursorX;
+    int16_t m_cursorY;
+    
 public:
     ModeBase() : m_fgBuffer(0),
                  m_bgBuffer(0),
                  m_fgBufferOn(false),
-                 m_bgBufferOn(true) {}
+                 m_bgBufferOn(true),
+                 m_cursorX(Video::Width/2),
+                 m_cursorY(Video::Height/2) {}
     void initialize(FrameBuffer<Video::Width, Video::Height>* fgBuffer, FrameBuffer<Video::Width, Video::Height>* bgBuffer) {
         m_fgBuffer = fgBuffer;
         m_bgBuffer = bgBuffer;
     }
 
-    virtual void update() {}
-    */
+    FrameBuffer<Video::Width, Video::Height>* fgBuffer() { return m_fgBuffer; }
+    FrameBuffer<Video::Width, Video::Height>* bgBuffer() { return m_bgBuffer; }
+
+    bool isFgActive() { return m_fgBufferOn; }
+    bool isBgActive() { return m_bgBufferOn; }
+
+    virtual void update(int16_t dx, int16_t dy, bool enter, bool dismiss) = 0;
 };
