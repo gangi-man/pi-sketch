@@ -15,7 +15,7 @@ public:
     inline void setPixel(uint16_t x, uint16_t y, uint8_t color);
     inline uint8_t getPixel(uint16_t x, uint16_t y);
 
-    inline void copyScanline(uint8_t* scanline, uint16_t y);
+    inline void copyScanline(uint8_t* scanline, uint16_t y, bool transparent=false);
 
     void clear(uint8_t color = 0x00);
 };
@@ -63,10 +63,13 @@ uint8_t FrameBuffer<WIDTH, HEIGHT>::getPixel(uint16_t x, uint16_t y)
 }
 
 template<int WIDTH, int HEIGHT>
-void FrameBuffer<WIDTH, HEIGHT>::copyScanline(uint8_t* scanline, uint16_t y)
+void FrameBuffer<WIDTH, HEIGHT>::copyScanline(uint8_t* scanline, uint16_t y, bool transparent)
 {
-    for (uint16_t x = 0; x<WIDTH; x++)
+    for (uint16_t x = 0; x<WIDTH; x++) {
+        if (transparent && m_buffer[y][x] == 0x00)
+            continue;
         *scanline++ = m_buffer[y][x];
+    }
 }
 
 template<int WIDTH, int HEIGHT>

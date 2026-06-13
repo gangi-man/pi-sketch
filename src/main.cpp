@@ -92,16 +92,19 @@ void initialize_switches()
     ButtonEnter.initialize();
 }
 
-void update_scanlines()
+void update_scanlines(ModeBase* mode)
 {
     uint8_t line_buffer[Video::Width];
     uint8_t* scanline;
     
     for (uint y=0; y<Video::Height; y++) {
+#if 0
         PiSketchpad.buffer()->copyScanline(line_buffer, y);
+#else
+        mode->bgBuffer()->copyScanline(line_buffer, y);
+#endif
         scanline = line_buffer;
         queue_add_blocking_u32(&dvi0.q_colour_valid, &scanline);
-        //y = (y + 1) % Video::Height;
         while (queue_try_remove_u32(&dvi0.q_colour_free, &scanline)) {
         }
     }
@@ -112,8 +115,8 @@ int main() {
     initialize_dvi();
     initialize_switches();
 
-    ModeBase* mode = &ModeSketchInstance;
-    mode->bgBuffer()->clear(0x03);
+    ModeBase* currentMode = &ModeSketchInstance;
+    currentMode->bgBuffer()->clear(0x03);
     
     const uint8_t DefaultColor = 0x1c;
 
@@ -121,11 +124,15 @@ int main() {
 
     PiSketchpad.buffer()->clear(DefaultColor);
     while(true) {
-        update_scanlines();
+        update_scanlines(currentMode);
         wait_until_last_scanline();
 
         PiSketchpad.move(RotarySwitchLeft.getValue(),
                          -RotarySwitchRight.getValue());
+
+        currentMode->update(RotarySwitchLeft.getValue(),
+                            -RotarySwitchRight.getValue(), false, false);
+
         RotarySwitchLeft.setValue(0);
         RotarySwitchRight.setValue(0);
 
