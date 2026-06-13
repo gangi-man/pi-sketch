@@ -111,6 +111,9 @@ int main() {
     stdio_init_all();
     initialize_dvi();
     initialize_switches();
+
+    ModeBase* mode = &ModeSketchInstance;
+    mode->bgBuffer()->clear(0x03);
     
     const uint8_t DefaultColor = 0x1c;
 
@@ -130,7 +133,7 @@ int main() {
             //PiSketchpad.buffer()->clear(DefaultColor);
             DrawGraphics<Video::Width, Video::Height>::putPixelData(PiSketchpad.buffer(),
                                                                     &PixelData_testface1_png,
-                                                                    100, 100
+                                                                    100, 10
                 );
         }
 
