@@ -20,7 +20,6 @@
 #include "rotary_encoder.h"
 
 #include "mode_sketchpad.h"
-//#include "sketchpad.h"
 
 #include "pixel_data.h"
 
@@ -38,7 +37,6 @@ Button ButtonEnter(26);
 RotaryEncoder RotarySwitchLeft(0, 21, 22);
 RotaryEncoder RotarySwitchRight(1, 27, 28);
 
-//Sketchpad PiSketchpad;
 
 struct dvi_inst dvi0;
 
@@ -99,12 +97,9 @@ void update_scanlines(ModeBase* mode)
     uint8_t* scanline;
     
     for (uint y=0; y<Video::Height; y++) {
-#if 0
-        PiSketchpad.buffer()->copyScanline(line_buffer, y);
-#else
         mode->bgBuffer()->copyScanline(line_buffer, y);
         mode->fgBuffer()->copyScanline(line_buffer, y, true);
-#endif
+        
         scanline = line_buffer;
         queue_add_blocking_u32(&dvi0.q_colour_valid, &scanline);
         while (queue_try_remove_u32(&dvi0.q_colour_free, &scanline)) {
@@ -122,12 +117,9 @@ int main() {
     currentMode->bgBuffer()->clear(0x01c);    
     printf("test: %dx%d\r\n", PixelData_testface_png.width, PixelData_testface_png.height);
 
-    //PiSketchpad.buffer()->clear(DefaultColor);
     while(true) {
         update_scanlines(currentMode);
         wait_until_last_scanline();
-
-        //PiSketchpad.move(RotarySwitchLeft.getValue(), -RotarySwitchRight.getValue());
 
         currentMode->update(RotarySwitchLeft.getValue(),
                             -RotarySwitchRight.getValue(),
@@ -136,18 +128,5 @@ int main() {
 
         RotarySwitchLeft.setValue(0);
         RotarySwitchRight.setValue(0);
-
-        if (ButtonEnter.check()) {
-#if 0
-            //PiSketchpad.buffer()->clear(DefaultColor);
-            DrawGraphics<Video::Width, Video::Height>::putPixelData(PiSketchpad.buffer(),
-                                                                    &PixelData_testface1_png,
-                                                                    100, 10
-                );
-#endif
-        }
-
-        if (ButtonDismiss.check())
-            ;
     }
 }
