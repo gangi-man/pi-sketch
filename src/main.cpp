@@ -113,7 +113,7 @@ int main() {
     initialize_switches();
 
     ModeBase* currentMode = &ModeSketchInstance;
-    currentMode->fgBuffer()->clear(0x00);
+    currentMode->fgBuffer()->clear(0xf0);
     currentMode->bgBuffer()->clear(0x01c);    
     printf("test: %dx%d\r\n", PixelData_testface_png.width, PixelData_testface_png.height);
 
