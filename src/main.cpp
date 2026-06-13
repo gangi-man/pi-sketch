@@ -20,13 +20,14 @@
 #include "rotary_encoder.h"
 
 #include "mode_sketchpad.h"
-#include "sketchpad.h"
+//#include "sketchpad.h"
 
 #include "pixel_data.h"
 
 #define VREG_VSEL VREG_VOLTAGE_1_20
 #define DVI_TIMING dvi_timing_640x480p_60hz
 
+FrameBuffer<Video::Width, Video::Height> FrameBufferFront;
 FrameBuffer<Video::Width, Video::Height> FrameBufferBack;
 
 ModeSketch ModeSketchInstance;
@@ -37,7 +38,7 @@ Button ButtonEnter(26);
 RotaryEncoder RotarySwitchLeft(0, 21, 22);
 RotaryEncoder RotarySwitchRight(1, 27, 28);
 
-Sketchpad PiSketchpad;
+//Sketchpad PiSketchpad;
 
 struct dvi_inst dvi0;
 
@@ -83,7 +84,7 @@ void initialize_dvi()
 
 void initialize_switches()
 {
-    ModeSketchInstance.initialize(0, &FrameBufferBack);
+    ModeSketchInstance.initialize(&FrameBufferFront, &FrameBufferBack);
     
     RotarySwitchLeft.initialize();
     RotarySwitchRight.initialize();
@@ -102,6 +103,7 @@ void update_scanlines(ModeBase* mode)
         PiSketchpad.buffer()->copyScanline(line_buffer, y);
 #else
         mode->bgBuffer()->copyScanline(line_buffer, y);
+        mode->fgBuffer()->copyScanline(line_buffer, y, true);
 #endif
         scanline = line_buffer;
         queue_add_blocking_u32(&dvi0.q_colour_valid, &scanline);
@@ -116,32 +118,33 @@ int main() {
     initialize_switches();
 
     ModeBase* currentMode = &ModeSketchInstance;
-    currentMode->bgBuffer()->clear(0x03);
-    
-    const uint8_t DefaultColor = 0x1c;
-
+    currentMode->fgBuffer()->clear(0x00);
+    currentMode->bgBuffer()->clear(0x01c);    
     printf("test: %dx%d\r\n", PixelData_testface_png.width, PixelData_testface_png.height);
 
-    PiSketchpad.buffer()->clear(DefaultColor);
+    //PiSketchpad.buffer()->clear(DefaultColor);
     while(true) {
         update_scanlines(currentMode);
         wait_until_last_scanline();
 
-        PiSketchpad.move(RotarySwitchLeft.getValue(),
-                         -RotarySwitchRight.getValue());
+        //PiSketchpad.move(RotarySwitchLeft.getValue(), -RotarySwitchRight.getValue());
 
         currentMode->update(RotarySwitchLeft.getValue(),
-                            -RotarySwitchRight.getValue(), false, false);
+                            -RotarySwitchRight.getValue(),
+                            ButtonEnter.check(),
+                            ButtonDismiss.check());
 
         RotarySwitchLeft.setValue(0);
         RotarySwitchRight.setValue(0);
 
         if (ButtonEnter.check()) {
+#if 0
             //PiSketchpad.buffer()->clear(DefaultColor);
             DrawGraphics<Video::Width, Video::Height>::putPixelData(PiSketchpad.buffer(),
                                                                     &PixelData_testface1_png,
                                                                     100, 10
                 );
+#endif
         }
 
         if (ButtonDismiss.check())

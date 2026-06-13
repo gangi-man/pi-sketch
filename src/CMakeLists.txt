@@ -20,7 +20,6 @@ add_executable( ${PROJECT_NAME}
 	main.cpp
 	rotary_encoder.cpp
 	button.cpp
-	sketchpad.cpp
 	mode_sketchpad.cpp
 	)
 
