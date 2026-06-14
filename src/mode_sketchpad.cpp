@@ -20,13 +20,6 @@ void ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
     if (enter) {
         if (test_bt) {
             fgBuffer()->clear(0x00);
-            for (int y=100; y<150; y++)
-                for (int x=100; x<150; x++)
-                    fgBuffer()->setPixel(x, y, 252);
-
-            for (int z=0; z<Video::Height; z++)
-                fgBuffer()->setPixel(z, z, 0x01);
-            
         } else {
             DrawGraphics<Video::Width, Video::Height>::putPixelData(fgBuffer(),
                                                                     &PixelData_testface1_png,

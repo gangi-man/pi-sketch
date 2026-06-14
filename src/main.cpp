@@ -113,7 +113,7 @@ int main() {
     initialize_switches();
 
     ModeBase* currentMode = &ModeSketchInstance;
-    currentMode->fgBuffer()->clear(0xf0);
+    currentMode->fgBuffer()->clear(0x00);
     currentMode->bgBuffer()->clear(0x01c);    
     printf("test: %dx%d\r\n", PixelData_testface_png.width, PixelData_testface_png.height);
 
@@ -121,10 +121,12 @@ int main() {
         update_scanlines(currentMode);
         wait_until_last_scanline();
 
+        bool enterState = ButtonEnter.update();
+        bool dismissState = ButtonDismiss.update();
         currentMode->update(RotarySwitchLeft.getValue(),
                             -RotarySwitchRight.getValue(),
-                            ButtonEnter.check(),
-                            ButtonDismiss.check());
+                            enterState, 
+                            dismissState);
 
         RotarySwitchLeft.setValue(0);
         RotarySwitchRight.setValue(0);
