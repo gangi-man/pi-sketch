@@ -53,12 +53,16 @@ FrameBuffer<WIDTH, HEIGHT>::FrameBuffer()
 template<int WIDTH, int HEIGHT>
 void FrameBuffer<WIDTH, HEIGHT>::setPixel(uint16_t x, uint16_t y, uint8_t color)
 {
+    if ((x>=WIDTH) || (y>=HEIGHT))
+        return;
     m_buffer[y][x] = color;
 }
 
 template<int WIDTH, int HEIGHT>
 uint8_t FrameBuffer<WIDTH, HEIGHT>::getPixel(uint16_t x, uint16_t y)
 {
+    if ((x>=WIDTH) || (y>=HEIGHT))
+        return 0x00;
     return m_buffer[y][x];
 }
 

@@ -4,21 +4,20 @@
 #include "pixel_data.h"
 
 
-template <int Height, int Width> class DrawGraphics {
+template <int Width, int Height> class DrawGraphics {
 public:
-    static void putPixelData(FrameBuffer<Height, Width>* buffer,
+    static void putPixelData(FrameBuffer<Width, Height>* buffer,
                              const PixelData* pixelData,
                              int16_t xDstStart, int16_t yDstStart,
                              bool transparent=true);
 };
 
 
-template <int Height, int Width>
-void DrawGraphics<Height, Width>::putPixelData(FrameBuffer<Height, Width>* buffer,
+template <int Width, int Height>
+void DrawGraphics<Width, Height>::putPixelData(FrameBuffer<Width, Height>* buffer,
                                                const PixelData* pixelData,
                                                int16_t xDstStart, int16_t yDstStart,
                                                bool transparent)
-
 {
     for (int16_t ySrc=0; ySrc<pixelData->height; ySrc++) {
         int16_t yDst = yDstStart + ySrc;
