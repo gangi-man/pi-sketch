@@ -9,7 +9,8 @@ public:
     static void putPixelData(FrameBuffer<Width, Height>* buffer,
                              const PixelData* pixelData,
                              int16_t xDstStart, int16_t yDstStart,
-                             bool transparent=true);
+                             bool transparent=true,
+                             bool inverse=false);
 };
 
 
@@ -17,7 +18,8 @@ template <int Width, int Height>
 void DrawGraphics<Width, Height>::putPixelData(FrameBuffer<Width, Height>* buffer,
                                                const PixelData* pixelData,
                                                int16_t xDstStart, int16_t yDstStart,
-                                               bool transparent)
+                                               bool transparent,
+                                               bool inverse)
 {
     for (int16_t ySrc=0; ySrc<pixelData->height; ySrc++) {
         int16_t yDst = yDstStart + ySrc;
@@ -36,6 +38,12 @@ void DrawGraphics<Width, Height>::putPixelData(FrameBuffer<Width, Height>* buffe
             uint8_t color = pixelData->getPixel(xSrc, ySrc);
             if (transparent && color==0)
                 continue;
+            if (inverse) {
+                color = ~color;
+                if (color == 0)
+                    color = 0x25;
+            }
+
             buffer->setPixel(xDst, yDst, color);
         }
     }

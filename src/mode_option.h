@@ -12,7 +12,7 @@ public:
     };
 
 private:
-    void drawOptionImage(const ImagePosition imagePosition);
+    void drawOptionImage(const ImagePosition imagePosition, bool inverse=false);
     
 public:
     void update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;

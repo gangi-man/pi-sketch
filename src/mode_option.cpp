@@ -58,12 +58,14 @@ const ModeOption::ImagePosition MenuNo5 = {
 };
 
 
-void ModeOption::drawOptionImage(const ImagePosition imagePosition)
+void ModeOption::drawOptionImage(const ImagePosition imagePosition, bool inverse)
 {
     DrawGraphics<Video::Width, Video::Height>::putPixelData(fgBuffer(),
                                                             imagePosition.pixel_data,
                                                             imagePosition.x,
-                                                            imagePosition.y, true);
+                                                            imagePosition.y,
+                                                            true,
+                                                            inverse);
 }
 
 void ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
@@ -83,12 +85,12 @@ void ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
 
         drawOptionImage(MenuNo1);
         drawOptionImage(MenuNo2);
-        drawOptionImage(MenuNo3);
+        drawOptionImage(MenuNo3, true);
         drawOptionImage(MenuNo4);
         drawOptionImage(MenuNo5);
 
         drawOptionImage(MenuGame);
-        drawOptionImage(MenuDraw);
+        drawOptionImage(MenuDraw, true);
         drawOptionImage(MenuErase);
     }
 }
