@@ -27,6 +27,37 @@ const ModeOption::ImagePosition MenuErase = {
     .y = 140,
 };
 
+const ModeOption::ImagePosition MenuNo1 = {
+    .pixel_data = &PixelData_menu_1,
+    .x = 136,
+    .y = 74,
+};
+
+const ModeOption::ImagePosition MenuNo2 = {
+    .pixel_data = &PixelData_menu_2,
+    .x = 162,
+    .y = 74,
+};
+
+const ModeOption::ImagePosition MenuNo3 = {
+    .pixel_data = &PixelData_menu_3,
+    .x = 188,
+    .y = 74,
+};
+
+const ModeOption::ImagePosition MenuNo4 = {
+    .pixel_data = &PixelData_menu_4,
+    .x = 214,
+    .y = 74,
+};
+
+const ModeOption::ImagePosition MenuNo5 = {
+    .pixel_data = &PixelData_menu_5,
+    .x = 240,
+    .y = 74,
+};
+
+
 void ModeOption::drawOptionImage(const ImagePosition imagePosition)
 {
     DrawGraphics<Video::Width, Video::Height>::putPixelData(fgBuffer(),
@@ -49,6 +80,13 @@ void ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
                 fgBuffer()->setPixel(x, y, color);
 
         drawOptionImage(MenuBase);
+
+        drawOptionImage(MenuNo1);
+        drawOptionImage(MenuNo2);
+        drawOptionImage(MenuNo3);
+        drawOptionImage(MenuNo4);
+        drawOptionImage(MenuNo5);
+
         drawOptionImage(MenuGame);
         drawOptionImage(MenuDraw);
         drawOptionImage(MenuErase);
