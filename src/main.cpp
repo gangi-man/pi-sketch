@@ -19,9 +19,9 @@
 #include "button.h"
 #include "rotary_encoder.h"
 
-#include "mode_sketchpad.h"
-
 #include "pixel_data.h"
+#include "mode_option.h"
+#include "mode_sketchpad.h"
 
 #define VREG_VSEL VREG_VOLTAGE_1_20
 #define DVI_TIMING dvi_timing_640x480p_60hz
@@ -29,11 +29,11 @@
 FrameBuffer<Video::Width, Video::Height> FrameBufferFront;
 FrameBuffer<Video::Width, Video::Height> FrameBufferBack;
 
+ModeOption ModeOptionInstance;
 ModeSketch ModeSketchInstance;
 
 Button ButtonDismiss(20);
 Button ButtonEnter(26);
-
 RotaryEncoder RotarySwitchLeft(0, 21, 22);
 RotaryEncoder RotarySwitchRight(1, 27, 28);
 
@@ -82,6 +82,7 @@ void initialize_dvi()
 
 void initialize_switches()
 {
+    ModeOptionInstance.initialize(&FrameBufferFront, &FrameBufferBack);
     ModeSketchInstance.initialize(&FrameBufferFront, &FrameBufferBack);
     
     RotarySwitchLeft.initialize();
@@ -117,6 +118,7 @@ int main() {
     currentMode->bgBuffer()->clear(0x01c);    
     printf("test: %dx%d\r\n", PixelData_testface_png.width, PixelData_testface_png.height);
 
+    currentMode = &ModeOptionInstance;
     while(true) {
         update_scanlines(currentMode);
         wait_until_last_scanline();

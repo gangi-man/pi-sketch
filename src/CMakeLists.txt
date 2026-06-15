@@ -21,6 +21,7 @@ add_executable( ${PROJECT_NAME}
 	rotary_encoder.cpp
 	button.cpp
 	mode_sketchpad.cpp
+	mode_option.cpp
 	)
 
 target_link_libraries( ${PROJECT_NAME}

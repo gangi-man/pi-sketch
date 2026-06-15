@@ -17,3 +17,4 @@ struct PixelData {
 
 
 #include "testsprite.h"
+#include "mode_option_images.h"
