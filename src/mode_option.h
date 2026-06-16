@@ -1,17 +1,24 @@
 #pragma once
+#include <stdint.h>
 #include "mode_base.h"
 #include "pixel_data.h"
 
 
 class ModeOption : public ModeBase {
 public:
+    static const uint64_t BlinkIntervalUS = 500*1000;
+    
     struct ImagePosition {
         const PixelData* pixel_data;
         int16_t x;
         int16_t y;
+
+        bool blink;
     };
 
 private:
+    int64_t m_blinkTime;
+    
     void drawOptionImage(const ImagePosition imagePosition, bool inverse=false);
     
 public:
