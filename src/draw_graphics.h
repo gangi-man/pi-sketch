@@ -16,7 +16,8 @@ public:
     static void erasePixelData(FrameBuffer<Width, Height> * buffer,
                                const PixelData* pixelData,
                                int16_t xDstStart,
-                               int16_t yDstStart);
+                               int16_t yDstStart,
+                               uint8_t clearColor=0x00);
 };
 
 
@@ -60,7 +61,8 @@ template <int Width, int Height>
 void DrawGraphics<Width, Height>::erasePixelData(FrameBuffer<Width, Height> * buffer,
                                                  const PixelData* pixelData,
                                                  int16_t xDstStart,
-                                                 int16_t yDstStart)
+                                                 int16_t yDstStart,
+                                                 uint8_t clearColor)
 {
     for (int16_t ySrc=0; ySrc<pixelData->height; ySrc++) {
         int16_t yDst = yDstStart + ySrc;
@@ -76,7 +78,7 @@ void DrawGraphics<Width, Height>::erasePixelData(FrameBuffer<Width, Height> * bu
             if (xDst>=Width)
                 break;
 
-            buffer->setPixel(xDst, yDst, 0x00);            
+            buffer->setPixel(xDst, yDst, clearColor);            
         }
     }
 }

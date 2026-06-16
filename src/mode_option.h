@@ -21,7 +21,7 @@ public:
 private:
     int64_t m_blinkTime;
     
-    void drawOptionImage(ImagePosition& imagePosition);
+    void drawOptionImage(ImagePosition& imagePosition, bool blinkUpdate, bool blinkState);
     void updateScreen();
     
 public:
