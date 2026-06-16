@@ -194,8 +194,8 @@ void ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
     const int16_t MenuMinY = 6 + 70;
     const int16_t MenuMaxY = 93 + 70;
 
-    m_cursorX += dx * 10;
-    m_cursorY += dy * 10;
+    m_cursorX += dx * 26;
+    m_cursorY += dy * 26;
     if (m_cursorX < MenuMinX)
         m_cursorX = MenuMinX;
     if (m_cursorX >= MenuMaxX)
