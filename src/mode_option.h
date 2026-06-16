@@ -21,6 +21,9 @@ public:
     int16_t cursorX;
     int16_t cursorY;
 
+    uint8_t m_speed;
+    Mode m_currentMode;
+
 private:
     int64_t m_blinkTime;
     
@@ -31,7 +34,11 @@ private:
     void updateOverlap();
     
 public:
+    ModeOption() : m_speed(3), m_currentMode(Mode::Sketch) { }
+    
+    Mode mode() override { return Mode::Option; }
+        
     void enterMode() override;
     void exitMode() override {}
-    void update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
+    Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
 };

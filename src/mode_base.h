@@ -5,6 +5,13 @@
 
 
 class ModeBase {
+public:
+    enum Mode {
+        Sketch,
+        Game,
+        Option
+    };
+
 private:
     FrameBuffer<Video::Width, Video::Height>* m_fgBuffer;
     FrameBuffer<Video::Width, Video::Height>* m_bgBuffer;
@@ -33,7 +40,9 @@ public:
     bool isFgActive() { return m_fgBufferOn; }
     bool isBgActive() { return m_bgBufferOn; }
 
+    virtual Mode mode() = 0;
+
     virtual void enterMode() = 0;
     virtual void exitMode() = 0;
-    virtual void update(int16_t dx, int16_t dy, bool enter, bool dismiss) = 0;
+    virtual Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) = 0;
 };

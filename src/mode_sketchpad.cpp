@@ -2,7 +2,7 @@
 #include "draw_graphics.h"
 
 
-void ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
+ModeBase::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
 {
     static bool test_bt = false;
     static int16_t xpos = 0;
@@ -33,5 +33,5 @@ void ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
         }
         test_bt = !test_bt;
     }
-        
+    return Mode::Sketch;
 }

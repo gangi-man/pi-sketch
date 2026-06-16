@@ -187,7 +187,7 @@ void ModeOption::updateScreen()
 }
 
 
-void ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
+ModeBase::Mode ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
 {
     const int16_t MenuMinX = 100 + 37;
     const int16_t MenuMaxX = 225 + 37;
@@ -206,10 +206,8 @@ void ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
     if (m_cursorY >= MenuMaxY)
         m_cursorY = MenuMaxY;
 
-    if (dx || dy) {
-        printf("* %d, %d\r\n", m_cursorX, m_cursorY);
-    }
-
     updateOverlap();
     updateScreen();
+
+    return Mode::Option;
 }
