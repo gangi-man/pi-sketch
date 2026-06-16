@@ -3,6 +3,8 @@
 #include "video_configuration.h"
 #include "draw_graphics.h"
 
+#include <stdio.h>
+
 
 ModeOption::ImagePosition MenuBase = {
     .pixel_data = &PixelData_menu,
@@ -25,7 +27,7 @@ ModeOption::ImagePosition MenuDraw = {
     .x = 200,
     .y = 107,
     .inverse = true,
-    .blink = true,
+    .blink = false,
 };
 
 ModeOption::ImagePosition MenuErase = {
@@ -73,7 +75,7 @@ ModeOption::ImagePosition MenuNo5 = {
     .x = 240,
     .y = 74,
     .inverse = true,
-    .blink = true,
+    .blink = false,
 };
 
 
@@ -126,6 +128,36 @@ void ModeOption::enterMode()
     MenuErase.drawn = false;
 
     m_blinkTime = time_us_64();
+
+    m_cursorX = Video::Width / 2;
+    m_cursorY = Video::Height / 2;
+}
+
+bool ModeOption::checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t y)
+{
+    if ((imagePosition.x < x) && (x < imagePosition.x + imagePosition.pixel_data->width) &&
+        (imagePosition.y < y) && (y < imagePosition.y + imagePosition.pixel_data->height)) {
+        imagePosition.blink = true;
+    } else {
+        if (imagePosition.blink) {
+            imagePosition.drawn = false;
+            imagePosition.blink = false;
+        }
+    }
+    return true;
+}
+
+void ModeOption::updateOverlap()
+{
+    checkOverlap(MenuNo1, m_cursorX, m_cursorY);
+    checkOverlap(MenuNo2, m_cursorX, m_cursorY);
+    checkOverlap(MenuNo3, m_cursorX, m_cursorY);
+    checkOverlap(MenuNo4, m_cursorX, m_cursorY);
+    checkOverlap(MenuNo5, m_cursorX, m_cursorY);
+
+    checkOverlap(MenuGame, m_cursorX, m_cursorY);
+    checkOverlap(MenuDraw, m_cursorX, m_cursorY);
+    checkOverlap(MenuErase, m_cursorX, m_cursorY);
 }
 
 void ModeOption::updateScreen()
@@ -157,5 +189,27 @@ void ModeOption::updateScreen()
 
 void ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
 {
+    const int16_t MenuMinX = 100 + 37;
+    const int16_t MenuMaxX = 225 + 37;
+    const int16_t MenuMinY = 6 + 70;
+    const int16_t MenuMaxY = 93 + 70;
+
+    m_cursorX += dx * 10;
+    m_cursorY += dy * 10;
+    if (m_cursorX < MenuMinX)
+        m_cursorX = MenuMinX;
+    if (m_cursorX >= MenuMaxX)
+        m_cursorX = MenuMaxX;
+    
+    if (m_cursorY < MenuMinY)
+        m_cursorY = MenuMinY;
+    if (m_cursorY >= MenuMaxY)
+        m_cursorY = MenuMaxY;
+
+    if (dx || dy) {
+        printf("* %d, %d\r\n", m_cursorX, m_cursorY);
+    }
+
+    updateOverlap();
     updateScreen();
 }

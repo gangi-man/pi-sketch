@@ -18,11 +18,17 @@ public:
         bool drawn;
     };
 
+    int16_t cursorX;
+    int16_t cursorY;
+
 private:
     int64_t m_blinkTime;
     
     void drawOptionImage(ImagePosition& imagePosition, bool blinkUpdate, bool blinkState);
     void updateScreen();
+
+    bool checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t y);
+    void updateOverlap();
     
 public:
     void enterMode() override;
