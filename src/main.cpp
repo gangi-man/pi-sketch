@@ -119,6 +119,7 @@ int main() {
     printf("test: %dx%d\r\n", PixelData_testface_png.width, PixelData_testface_png.height);
 
     currentMode = &ModeOptionInstance;
+    currentMode->enterMode();
     while(true) {
         update_scanlines(currentMode);
         wait_until_last_scanline();

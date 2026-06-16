@@ -33,5 +33,7 @@ public:
     bool isFgActive() { return m_fgBufferOn; }
     bool isBgActive() { return m_bgBufferOn; }
 
+    virtual void enterMode() = 0;
+    virtual void exitMode() = 0;
     virtual void update(int16_t dx, int16_t dy, bool enter, bool dismiss) = 0;
 };
