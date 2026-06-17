@@ -132,32 +132,33 @@ void ModeOption::enterMode()
     m_cursorX = Video::Width / 2;
     m_cursorY = Video::Height / 2;
 
-    MenuNo1.callback = [this] { setSpeed(1); };
-    MenuNo2.callback = [this] { setSpeed(2); };
-    MenuNo3.callback = [this] { setSpeed(3); };
-    MenuNo4.callback = [this] { setSpeed(4); };
-    MenuNo5.callback = [this] { setSpeed(5); };
+    MenuNo1.callback = [this] { setSpeed(1); return Option; };
+    MenuNo2.callback = [this] { setSpeed(2); return Option; };
+    MenuNo3.callback = [this] { setSpeed(3); return Option; };
+    MenuNo4.callback = [this] { setSpeed(4); return Option; };
+    MenuNo5.callback = [this] { setSpeed(5); return Option; };
 
     MenuGame.callback = [] {
         printf("HELLO GAME CALLBACK\r\n");
+        return Option;
     };
     MenuDraw.callback = [] {
         printf("HELLO Draw CALLBACK\r\n");
+        return Option;
     };
     MenuDraw.callback = [] {
         printf("HELLO Draw CALLBACK\r\n");
+        return Sketch;
     };
-    MenuErase.callback = [] {
+    MenuErase.callback = [this] {
         printf("Erase\r\n");
+        bgBuffer()->clear(0x1a);
+        return Option;
     };
     MenuBase.callback = [] {
         printf("Basebasebase\r\n");
+        return Option;
     };
-    
-    MenuGame.callback();
-    MenuGame.callback();
-    MenuBase.callback();
-
     setSpeed(m_speed);
 }
 
@@ -166,29 +167,42 @@ bool ModeOption::checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t
     if ((imagePosition.x < x) && (x < imagePosition.x + imagePosition.pixel_data->width) &&
         (imagePosition.y < y) && (y < imagePosition.y + imagePosition.pixel_data->height)) {
         imagePosition.blink = true;
+
+        return true;
+        /*
         if (enterButton)
             imagePosition.callback();
-            
+        */
     } else {
         if (imagePosition.blink) {
             imagePosition.drawn = false;
             imagePosition.blink = false;
         }
     }
-    return true;
+    return false;
 }
 
-void ModeOption::updateOverlap(bool enterButton)
+ModeBase::Mode ModeOption::updateOverlap(bool enterButton)
 {
-    checkOverlap(MenuNo1, m_cursorX, m_cursorY, enterButton);
-    checkOverlap(MenuNo2, m_cursorX, m_cursorY, enterButton);
-    checkOverlap(MenuNo3, m_cursorX, m_cursorY, enterButton);
-    checkOverlap(MenuNo4, m_cursorX, m_cursorY, enterButton);
-    checkOverlap(MenuNo5, m_cursorX, m_cursorY, enterButton);
+    if (checkOverlap(MenuNo1, m_cursorX, m_cursorY, enterButton) && enterButton)
+        return MenuNo1.callback();
+    if (checkOverlap(MenuNo2, m_cursorX, m_cursorY, enterButton) && enterButton)
+        return MenuNo2.callback();
+    if (checkOverlap(MenuNo3, m_cursorX, m_cursorY, enterButton) && enterButton)
+        return MenuNo3.callback();
+    if (checkOverlap(MenuNo4, m_cursorX, m_cursorY, enterButton) && enterButton)
+        return MenuNo4.callback();
+    if (checkOverlap(MenuNo5, m_cursorX, m_cursorY, enterButton) && enterButton)
+        return MenuNo5.callback();
 
-    checkOverlap(MenuGame, m_cursorX, m_cursorY, enterButton);
-    checkOverlap(MenuDraw, m_cursorX, m_cursorY, enterButton);
-    checkOverlap(MenuErase, m_cursorX, m_cursorY, enterButton);
+    if (checkOverlap(MenuGame, m_cursorX, m_cursorY, enterButton) && enterButton)
+        return MenuGame.callback();
+    if (checkOverlap(MenuDraw, m_cursorX, m_cursorY, enterButton) && enterButton)
+        return MenuDraw.callback();
+    if (checkOverlap(MenuErase, m_cursorX, m_cursorY, enterButton) && enterButton)
+        return MenuErase.callback();
+
+    return Mode::Option;
 }
 
 void ModeOption::setSpeed(uint8_t speed)
@@ -262,8 +276,9 @@ ModeBase::Mode ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismi
     if (m_cursorY >= MenuMaxY)
         m_cursorY = MenuMaxY;
 
-    updateOverlap(enter);
+    ModeBase::Mode nextMode =updateOverlap(enter);
     updateScreen();
 
-    return Mode::Option;
+    //return Mode::Option;
+    return nextMode;
 }

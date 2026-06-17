@@ -18,7 +18,7 @@ public:
         bool blink;
         bool drawn;
 
-        std::function<void(void)> callback;
+        std::function<ModeBase::Mode(void)> callback;
     };
 
     int16_t cursorX;
@@ -34,7 +34,7 @@ private:
     void updateScreen();
 
     bool checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t y, bool enterButton);
-    void updateOverlap(bool enterButton);
+    ModeBase::Mode updateOverlap(bool enterButton);
     void setSpeed(uint8_t speed);
     
 public:
