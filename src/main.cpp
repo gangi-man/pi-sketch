@@ -108,28 +108,44 @@ void update_scanlines(ModeBase* mode)
     }
 }
 
+ModeBase* update_mode(ModeBase* currentModePtr, ModeBase::Mode nextMode)
+{
+    ModeBase::Mode currentMode = currentModePtr->mode();
+    if (currentMode == nextMode)
+        return currentModePtr;
+
+    if (nextMode==ModeBase::Sketch)
+        return &ModeSketchInstance;
+    if (nextMode==ModeBase::Option)
+        return &ModeOptionInstance;
+
+    return 0;
+}
+
 int main() {
     stdio_init_all();
     initialize_dvi();
     initialize_switches();
 
-    ModeBase* currentMode = &ModeSketchInstance;
-    currentMode->fgBuffer()->clear(0x00);
-    currentMode->bgBuffer()->clear(0x01c);    
+    ModeBase* currentModePtr = &ModeSketchInstance;
+    currentModePtr->fgBuffer()->clear(0x00);
+    currentModePtr->bgBuffer()->clear(0x01c);    
     printf("test: %dx%d\r\n", PixelData_testface_png.width, PixelData_testface_png.height);
 
-    currentMode = &ModeOptionInstance;
-    currentMode->enterMode();
+    currentModePtr = &ModeOptionInstance;
+    currentModePtr->enterMode();
     while(true) {
-        update_scanlines(currentMode);
+        update_scanlines(currentModePtr);
         wait_until_last_scanline();
 
         bool enterState = ButtonEnter.update();
         bool dismissState = ButtonDismiss.update();
-        currentMode->update(RotarySwitchLeft.getValue(),
-                            -RotarySwitchRight.getValue(),
-                            enterState, 
-                            dismissState);
+        ModeBase::Mode nextMode = currentModePtr->update(RotarySwitchLeft.getValue(),
+                                                         -RotarySwitchRight.getValue(),
+                                                         enterState, 
+                                                         dismissState);
+        currentModePtr = update_mode(currentModePtr, nextMode);
+        
 
         RotarySwitchLeft.setValue(0);
         RotarySwitchRight.setValue(0);

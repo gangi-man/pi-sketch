@@ -1,5 +1,6 @@
 #pragma once
 #include <stdint.h>
+#include <functional>
 #include "mode_base.h"
 #include "pixel_data.h"
 
@@ -16,13 +17,15 @@ public:
         bool inverse;
         bool blink;
         bool drawn;
+
+        std::function<void(void)> callback;
     };
 
     int16_t cursorX;
     int16_t cursorY;
 
     uint8_t m_speed;
-    Mode m_currentMode;
+    Mode m_displayMode;
 
 private:
     int64_t m_blinkTime;
@@ -30,11 +33,12 @@ private:
     void drawOptionImage(ImagePosition& imagePosition, bool blinkUpdate, bool blinkState);
     void updateScreen();
 
-    bool checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t y);
-    void updateOverlap();
+    bool checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t y, bool enterButton);
+    void updateOverlap(bool enterButton);
+    void setSpeed(uint8_t speed);
     
 public:
-    ModeOption() : m_speed(3), m_currentMode(Mode::Sketch) { }
+    ModeOption() : m_speed(3), m_displayMode(Mode::Sketch) { }
     
     Mode mode() override { return Mode::Option; }
         
