@@ -114,12 +114,14 @@ ModeBase* update_mode(ModeBase* currentModePtr, ModeBase::Mode nextMode)
     if (currentMode == nextMode)
         return currentModePtr;
 
+    ModeBase* nextBasePtr = &ModeSketchInstance;
     if (nextMode==ModeBase::Sketch)
-        return &ModeSketchInstance;
-    if (nextMode==ModeBase::Option)
-        return &ModeOptionInstance;
+        nextBasePtr = &ModeSketchInstance;
+    else if (nextMode==ModeBase::Option)
+        nextBasePtr = &ModeOptionInstance;
 
-    return 0;
+    nextBasePtr->enterMode();
+    return nextBasePtr;
 }
 
 int main() {
