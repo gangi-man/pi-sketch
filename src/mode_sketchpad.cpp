@@ -1,6 +1,8 @@
 #include "mode_sketchpad.h"
 #include "draw_graphics.h"
 
+#include <stdio.h>
+
 
 ModeBase::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
 {
@@ -20,6 +22,7 @@ ModeBase::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismi
         bgBuffer()->setPixel(m_cursorX, m_cursorY, 0xff);
 
     if (enter) {
+        /*
         if (test_bt) {
             fgBuffer()->clear(0x00);
         } else {
@@ -32,6 +35,12 @@ ModeBase::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismi
             ypos = ypos % (Video::Height+100);
         }
         test_bt = !test_bt;
+        */
+    }
+
+    if (dismiss) {
+        printf("GO TO OPTION");
+        return Mode::Option;
     }
     return Mode::Sketch;
 }

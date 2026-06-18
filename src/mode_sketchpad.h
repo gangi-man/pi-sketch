@@ -3,11 +3,17 @@
 
 
 class ModeSketch : public ModeBase {
+    /*
+    flaot m_cursorX;
+    float m_cursorY;
+    */
     
 public:
     Mode mode() override { return Mode::Sketch; }
+
+    //void initialize(FrameBuffer<Video::Width, Video::Height>* fgBuffer, FrameBuffer<Video::Width, Video::Height>* bgBuffer) override;
     
-    void enterMode() override { fgBuffer()->clear(0x03); }
+    void enterMode() override { fgBuffer()->clear(0x00); }
     void exitMode() override { }
     Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
 };
