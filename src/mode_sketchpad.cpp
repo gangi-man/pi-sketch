@@ -3,39 +3,34 @@
 
 #include <stdio.h>
 
-
-ModeBase::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
-{
-    static bool test_bt = false;
-    static int16_t xpos = 0;
-    static int16_t ypos = 0;
-    
-    m_cursorX += dx;
-    m_cursorY += dy;
-
+void ModeSketch::normalizePosition(int16_t &x, int16_t &y) {
     if (m_cursorX < 0)
         m_cursorX = 0;
     if (m_cursorX >= Video::Width)
-        m_cursorX = Video::Width;
+        m_cursorX = Video::Width - 1;
 
-    if (bgBuffer())
-        bgBuffer()->setPixel(m_cursorX, m_cursorY, 0xff);
+    if (m_cursorY < 0)
+        m_cursorY = 0;
+    if (m_cursorY >= Video::Height)
+        m_cursorY = Video::Height - 1;
+
+    x = m_cursorX;
+    y = m_cursorY;
+}
+
+
+ModeBase::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
+{
+    m_cursorX += dx;
+    m_cursorY += dy;
+    
+    int16_t x, y;
+    normalizePosition(x, y);
+    if (bgBuffer()) {
+        bgBuffer()->setPixel(x, y, 0xff);
+    }
 
     if (enter) {
-        /*
-        if (test_bt) {
-            fgBuffer()->clear(0x00);
-        } else {
-            DrawGraphics<Video::Width, Video::Height>::putPixelData(fgBuffer(),
-                                                                    &PixelData_testface1_png,
-                                                                    xpos-50, ypos-50);
-            xpos = xpos + 47;
-            ypos = ypos + 43;
-            xpos = xpos % (Video::Width+100);
-            ypos = ypos % (Video::Height+100);
-        }
-        test_bt = !test_bt;
-        */
     }
 
     if (dismiss) {

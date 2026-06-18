@@ -19,8 +19,10 @@ private:
     bool m_bgBufferOn;
     
 protected:
+    /*
     int16_t m_cursorX;
     int16_t m_cursorY;
+    */
 
 public:
     ModeBase(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :

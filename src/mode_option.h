@@ -21,8 +21,8 @@ public:
         std::function<ModeBase::Mode(void)> callback;
     };
 
-    int16_t cursorX;
-    int16_t cursorY;
+    int16_t m_cursorX;
+    int16_t m_cursorY;
 
     uint8_t m_speed;
     Mode m_displayMode;
