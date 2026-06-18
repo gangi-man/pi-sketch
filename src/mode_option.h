@@ -28,8 +28,6 @@ public:
     Mode m_displayMode;
 
 private:
-
-    
     int64_t m_blinkTime;
     
     void drawOptionImage(ImagePosition& imagePosition, bool blinkUpdate, bool blinkState);
@@ -40,9 +38,10 @@ private:
     void setSpeed(uint8_t speed);
     
 public:
-    ModeOption(FrameBuffer<Video::Width, Video::Height>* fgBuffer, FrameBuffer<Video::Width, Video::Height>* bgBuffer) : ModeBase(fgBuffer, bgBuffer),
-                                                                                                                         m_speed(3),
-                                                                                                                         m_displayMode(Mode::Sketch) { }
+    ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
+        ModeBase(fgBuffer, bgBuffer),
+        m_speed(3),
+        m_displayMode(Mode::Sketch) { }
     // ModeOption() : m_speed(3), m_displayMode(Mode::Sketch) { }
     
     Mode mode() override { return Mode::Option; }

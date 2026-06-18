@@ -26,8 +26,8 @@
 #define VREG_VSEL VREG_VOLTAGE_1_20
 #define DVI_TIMING dvi_timing_640x480p_60hz
 
-FrameBuffer<Video::Width, Video::Height> FrameBufferFront;
-FrameBuffer<Video::Width, Video::Height> FrameBufferBack;
+FrameBufferType FrameBufferFront;
+FrameBufferType FrameBufferBack;
 
 ModeOption ModeOptionInstance(&FrameBufferFront, &FrameBufferBack);
 ModeSketch ModeSketchInstance(&FrameBufferFront, &FrameBufferBack);

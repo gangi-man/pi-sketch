@@ -13,8 +13,8 @@ public:
     };
 
 private:
-    FrameBuffer<Video::Width, Video::Height>* m_fgBuffer;
-    FrameBuffer<Video::Width, Video::Height>* m_bgBuffer;
+    FrameBufferType* m_fgBuffer;
+    FrameBufferType* m_bgBuffer;
     bool m_fgBufferOn;
     bool m_bgBufferOn;
     
@@ -23,19 +23,19 @@ protected:
     int16_t m_cursorY;
 
 public:
-    ModeBase(FrameBuffer<Video::Width, Video::Height>* fgBuffer, FrameBuffer<Video::Width, Video::Height>* bgBuffer) :
+    ModeBase(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
         m_fgBuffer(fgBuffer),
         m_bgBuffer(bgBuffer),
         m_fgBufferOn(false),
         m_bgBufferOn(true) {}
 
-    void initialize(FrameBuffer<Video::Width, Video::Height>* fgBuffer, FrameBuffer<Video::Width, Video::Height>* bgBuffer) {
+    void initialize(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) {
         // m_fgBuffer = fgBuffer;
         // m_bgBuffer = bgBuffer;
     }
 
-    FrameBuffer<Video::Width, Video::Height>* fgBuffer() { return m_fgBuffer; }
-    FrameBuffer<Video::Width, Video::Height>* bgBuffer() { return m_bgBuffer; }
+    FrameBufferType* fgBuffer() { return m_fgBuffer; }
+    FrameBufferType* bgBuffer() { return m_bgBuffer; }
 
     bool isFgActive() { return m_fgBufferOn; }
     bool isBgActive() { return m_bgBufferOn; }
