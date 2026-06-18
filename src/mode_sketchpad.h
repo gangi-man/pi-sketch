@@ -9,6 +9,9 @@ class ModeSketch : public ModeBase {
 
     void normalizePosition(int16_t &x, int16_t &y);
     inline float speedMultiplier();
+
+    uint8_t m_drawColor;
+    uint8_t m_backgroundColor;
     
 public:
     Mode mode() override { return Mode::Sketch; }
@@ -16,7 +19,9 @@ public:
     ModeSketch(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
         ModeBase(fgBuffer, bgBuffer),
         m_cursorX(Video::Width/2),
-        m_cursorY(Video::Height/2) { }
+        m_cursorY(Video::Height/2),
+        m_drawColor(0xff),
+        m_backgroundColor(0x03) { }
 
     void enterMode();
     Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;

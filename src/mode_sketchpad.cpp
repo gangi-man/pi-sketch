@@ -8,7 +8,7 @@ void ModeSketch::enterMode()
 {
     fgBuffer()->clear(0x00);
     if (GlobalState::getInstance()->eraseDrawBuffer) {
-        bgBuffer()->clear(0x03);
+        bgBuffer()->clear(m_backgroundColor);
         GlobalState::getInstance()->eraseDrawBuffer = false;
     }
 }
@@ -55,7 +55,7 @@ ModeBase::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismi
     int16_t x, y;
     normalizePosition(x, y);
     if (bgBuffer()) {
-        bgBuffer()->setPixel(x, y, 0xff);
+        bgBuffer()->setPixel(x, y, m_drawColor);
     }
 
     if (enter) {
