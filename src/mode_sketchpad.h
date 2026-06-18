@@ -7,7 +7,7 @@ class ModeSketch : public ModeBase {
     float m_cursorX;
     float m_cursorY;
 
-    void normalizePosition(int16_t &x, int16_t &y);
+    static void normalizePosition(float fx, float fy, int16_t &ix, int16_t &iy);
     inline float speedMultiplier();
 
     uint8_t m_drawColor;

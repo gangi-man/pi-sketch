@@ -31,32 +31,35 @@ float ModeSketch::speedMultiplier()
     }
 }
 
-void ModeSketch::normalizePosition(int16_t &x, int16_t &y)
+void ModeSketch::normalizePosition(float fx, float fy, int16_t &ix, int16_t &iy)
 {
-    if (m_cursorX < 0)
-        m_cursorX = 0;
-    if (m_cursorX >= Video::Width)
-        m_cursorX = Video::Width - 1;
+    ix = fx;
+    iy = fy;
+    
+    if (ix < 0)
+        ix = 0;
+    if (ix >= Video::Width)
+        ix = Video::Width - 1;
 
-    if (m_cursorY < 0)
-        m_cursorY = 0;
-    if (m_cursorY >= Video::Height)
-        m_cursorY = Video::Height - 1;
-
-    x = m_cursorX;
-    y = m_cursorY;
+    if (iy < 0)
+        iy = 0;
+    if (iy >= Video::Height)
+        iy = Video::Height - 1;
 }
 
 ModeBase::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
 {
-    m_cursorX += dx * speedMultiplier();
-    m_cursorY += dy * speedMultiplier();
+    float nextCursorX = m_cursorX + dx * speedMultiplier();
+    float nextCursorY = m_cursorY + dy * speedMultiplier();
     
     int16_t x, y;
-    normalizePosition(x, y);
+    normalizePosition(nextCursorX, nextCursorY, x, y);
     if (bgBuffer()) {
         bgBuffer()->setPixel(x, y, m_drawColor);
     }
+
+    m_cursorX = nextCursorX;
+    m_cursorY = nextCursorY;
 
     if (enter) {
     }

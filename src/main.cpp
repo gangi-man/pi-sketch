@@ -129,12 +129,13 @@ int main() {
     initialize_switches();
 
     ModeBase* currentModePtr = &ModeSketchInstance;
+    ModeSketchInstance.enterMode();
     currentModePtr->fgBuffer()->clear(0x00);
     currentModePtr->bgBuffer()->clear(0x01c);    
     printf("test: %dx%d\r\n", PixelData_testface_png.width, PixelData_testface_png.height);
 
-    currentModePtr = &ModeOptionInstance;
-    ModeOptionInstance.enterMode();
+    //currentModePtr = &ModeOptionInstance;
+    //ModeOptionInstance.enterMode();
     while(true) {
         update_scanlines(currentModePtr);
         wait_until_last_scanline();
