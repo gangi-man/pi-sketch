@@ -24,7 +24,6 @@ public:
     int16_t m_cursorX;
     int16_t m_cursorY;
 
-    uint8_t m_speed;
     Mode m_displayMode;
 
 private:
@@ -40,7 +39,6 @@ private:
 public:
     ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
         ModeBase(fgBuffer, bgBuffer),
-        m_speed(3),
         m_displayMode(Mode::Sketch) { }
     
     Mode mode() override { return Mode::Option; }

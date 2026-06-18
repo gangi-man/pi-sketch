@@ -22,6 +22,7 @@ add_executable( ${PROJECT_NAME}
 	button.cpp
 	mode_sketchpad.cpp
 	mode_option.cpp
+	video_configuration.cpp
 	)
 
 target_link_libraries( ${PROJECT_NAME}

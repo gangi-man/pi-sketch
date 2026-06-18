@@ -8,6 +8,7 @@ class ModeSketch : public ModeBase {
     float m_cursorY;
 
     void normalizePosition(int16_t &x, int16_t &y);
+    inline float speedMultiplier();
     
 public:
     Mode mode() override { return Mode::Sketch; }
