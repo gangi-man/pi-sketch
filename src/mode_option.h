@@ -42,11 +42,10 @@ public:
         ModeBase(fgBuffer, bgBuffer),
         m_speed(3),
         m_displayMode(Mode::Sketch) { }
-    // ModeOption() : m_speed(3), m_displayMode(Mode::Sketch) { }
     
     Mode mode() override { return Mode::Option; }
         
     void enterMode() override;
-    void exitMode() override {}
+    void exitMode() override  {}
     Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
 };

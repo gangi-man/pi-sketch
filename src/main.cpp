@@ -82,9 +82,6 @@ void initialize_dvi()
 
 void initialize_switches()
 {
-    ModeOptionInstance.initialize(&FrameBufferFront, &FrameBufferBack);
-    ModeSketchInstance.initialize(&FrameBufferFront, &FrameBufferBack);
-    
     RotarySwitchLeft.initialize();
     RotarySwitchRight.initialize();
 

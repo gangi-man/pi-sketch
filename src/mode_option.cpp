@@ -279,6 +279,5 @@ ModeBase::Mode ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismi
     ModeBase::Mode nextMode =updateOverlap(enter);
     updateScreen();
 
-    //return Mode::Option;
     return nextMode;
 }
