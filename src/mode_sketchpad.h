@@ -9,6 +9,8 @@ class ModeSketch : public ModeBase {
     */
     
 public:
+    ModeSketch(FrameBuffer<Video::Width, Video::Height>* fgBuffer, FrameBuffer<Video::Width, Video::Height>* bgBuffer) : ModeBase(fgBuffer, bgBuffer) { }
+    
     Mode mode() override { return Mode::Sketch; }
 
     //void initialize(FrameBuffer<Video::Width, Video::Height>* fgBuffer, FrameBuffer<Video::Width, Video::Height>* bgBuffer) override;

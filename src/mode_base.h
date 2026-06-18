@@ -19,19 +19,19 @@ private:
     bool m_bgBufferOn;
     
 protected:
-
     int16_t m_cursorX;
     int16_t m_cursorY;
 
 public:
-    ModeBase() : m_fgBuffer(0),
-                 m_bgBuffer(0),
-                 m_fgBufferOn(false),
-                 m_bgBufferOn(true) {}
+    ModeBase(FrameBuffer<Video::Width, Video::Height>* fgBuffer, FrameBuffer<Video::Width, Video::Height>* bgBuffer) :
+        m_fgBuffer(fgBuffer),
+        m_bgBuffer(bgBuffer),
+        m_fgBufferOn(false),
+        m_bgBufferOn(true) {}
 
     void initialize(FrameBuffer<Video::Width, Video::Height>* fgBuffer, FrameBuffer<Video::Width, Video::Height>* bgBuffer) {
-        m_fgBuffer = fgBuffer;
-        m_bgBuffer = bgBuffer;
+        // m_fgBuffer = fgBuffer;
+        // m_bgBuffer = bgBuffer;
     }
 
     FrameBuffer<Video::Width, Video::Height>* fgBuffer() { return m_fgBuffer; }

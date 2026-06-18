@@ -29,8 +29,8 @@
 FrameBuffer<Video::Width, Video::Height> FrameBufferFront;
 FrameBuffer<Video::Width, Video::Height> FrameBufferBack;
 
-ModeOption ModeOptionInstance;
-ModeSketch ModeSketchInstance;
+ModeOption ModeOptionInstance(&FrameBufferFront, &FrameBufferBack);
+ModeSketch ModeSketchInstance(&FrameBufferFront, &FrameBufferBack);
 
 Button ButtonDismiss(20);
 Button ButtonEnter(26);
