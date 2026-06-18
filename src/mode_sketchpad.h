@@ -17,7 +17,6 @@ public:
         m_cursorX(Video::Width/2),
         m_cursorY(Video::Height/2) { }
 
-    void enterMode() override { fgBuffer()->clear(0x00); }
-    void exitMode() override { }
+    void enterMode();
     Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
 };

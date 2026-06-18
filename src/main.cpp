@@ -112,12 +112,14 @@ ModeBase* update_mode(ModeBase* currentModePtr, ModeBase::Mode nextMode)
         return currentModePtr;
 
     ModeBase* nextBasePtr = &ModeSketchInstance;
-    if (nextMode==ModeBase::Sketch)
+    if (nextMode==ModeBase::Sketch) {
         nextBasePtr = &ModeSketchInstance;
-    else if (nextMode==ModeBase::Option)
+        ModeSketchInstance.enterMode();
+    } else if (nextMode==ModeBase::Option) {
         nextBasePtr = &ModeOptionInstance;
+        ModeOptionInstance.enterMode();
+    }
 
-    nextBasePtr->enterMode();
     return nextBasePtr;
 }
 
@@ -132,7 +134,7 @@ int main() {
     printf("test: %dx%d\r\n", PixelData_testface_png.width, PixelData_testface_png.height);
 
     currentModePtr = &ModeOptionInstance;
-    currentModePtr->enterMode();
+    ModeOptionInstance.enterMode();
     while(true) {
         update_scanlines(currentModePtr);
         wait_until_last_scanline();

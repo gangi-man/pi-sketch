@@ -45,7 +45,6 @@ public:
     
     Mode mode() override { return Mode::Option; }
         
-    void enterMode() override;
-    void exitMode() override  {}
+    void enterMode();
     Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
 };

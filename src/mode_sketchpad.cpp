@@ -3,7 +3,14 @@
 
 #include <stdio.h>
 
-void ModeSketch::normalizePosition(int16_t &x, int16_t &y) {
+
+void ModeSketch::enterMode()
+{
+    fgBuffer()->clear(0x00);
+}
+
+void ModeSketch::normalizePosition(int16_t &x, int16_t &y)
+{
     if (m_cursorX < 0)
         m_cursorX = 0;
     if (m_cursorX >= Video::Width)
@@ -17,7 +24,6 @@ void ModeSketch::normalizePosition(int16_t &x, int16_t &y) {
     x = m_cursorX;
     y = m_cursorY;
 }
-
 
 ModeBase::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
 {
