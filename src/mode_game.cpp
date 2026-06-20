@@ -57,6 +57,11 @@ ModeBase::Mode ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss
     if (!done) {
         printf("EXPAND!!!!!\r\n");
         expandStage(stage1);
+        expandStage(stage2);
+        expandStage(stage3);
+        expandStage(stage4);
+        expandStage(stage5);        
+        
         done = true;
         fgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
     }
