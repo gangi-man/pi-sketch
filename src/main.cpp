@@ -22,6 +22,7 @@
 #include "pixel_data.h"
 #include "mode_option.h"
 #include "mode_sketchpad.h"
+#include "mode_game.h"
 
 #define VREG_VSEL VREG_VOLTAGE_1_20
 #define DVI_TIMING dvi_timing_640x480p_60hz
@@ -31,6 +32,7 @@ FrameBufferType FrameBufferBack;
 
 ModeOption ModeOptionInstance(&FrameBufferFront, &FrameBufferBack);
 ModeSketch ModeSketchInstance(&FrameBufferFront, &FrameBufferBack);
+ModeGame ModeGameInstance(&FrameBufferFront, &FrameBufferBack);
 
 Button ButtonDismiss(20);
 Button ButtonEnter(26);
@@ -136,6 +138,9 @@ int main() {
 
     //currentModePtr = &ModeOptionInstance;
     //ModeOptionInstance.enterMode();
+
+    currentModePtr = &ModeGameInstance;
+    currentModePtr->bgBuffer()->clear(0xff-0xe0);
     while(true) {
         update_scanlines(currentModePtr);
         wait_until_last_scanline();
