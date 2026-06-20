@@ -3,14 +3,6 @@
 
 #include <stdio.h>
 
-uint8_t xdata[] = {0, 1, 2, 3, 4, 5};
-
-ModeGame::Stage MyStage {
-    .width = 16,
-    .height = 16,
-    .dataLength = 6,
-    .compressedData = xdata,
-};
 
 void ModeGame::expandStage(const ModeGame::Stage& stage)
 {

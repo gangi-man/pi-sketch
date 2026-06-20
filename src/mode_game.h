@@ -7,6 +7,12 @@ public:
     struct Stage {
         uint16_t width;
         uint16_t height;
+        
+        uint16_t startX;
+        uint16_t startY;
+        uint16_t goalX;
+        uint16_t goalY;
+        
         uint16_t dataLength;
         uint8_t* compressedData;
     };
