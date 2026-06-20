@@ -22,7 +22,7 @@ void ModeGame::expandStage(const ModeGame::Stage& stage)
 
         for (int j=0; j<length; j++) {
             bgBuffer()->setPixel(x, y, color);
-            if (++x>Video::Width) {
+            if (++x>=Video::Width) {
                 x=0;
                 y++;
             }
@@ -34,7 +34,7 @@ ModeBase::Mode ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss
     static bool done = false;
     if (!done) {
         printf("EXPAND!!!!!\r\n");
-        expandStage(stage3);
+        expandStage(stage1);
         done = true;
     }
     
