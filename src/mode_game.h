@@ -18,12 +18,13 @@ public:
     };
 
 private:
-    float m_cursorX;
-    float m_cursorY;
+    int16_t m_cursorX;
+    int16_t m_cursorY;
 
-    static void normalizePosition(float fx, float fy, int16_t &ix, int16_t &iy);
+    void normalizePosition();
 
     void expandStage(const Stage& stage);
+    void check();
     
 public:
     Mode mode() override { return Mode::Game; }

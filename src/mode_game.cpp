@@ -4,6 +4,32 @@
 #include <stdio.h>
 
 
+void ModeGame::normalizePosition()
+{
+    if (m_cursorX<0)
+        m_cursorX = 0;
+    if (m_cursorX>=Video::Width)
+        m_cursorX = Video::Width-1;
+
+    if (m_cursorY<0)
+        m_cursorY = 0;
+    if (m_cursorY>=Video::Height)
+        m_cursorY = Video::Height-1;
+}
+
+void ModeGame::check()
+{
+    uint8_t color = bgBuffer()->getPixel(m_cursorX, m_cursorY);
+
+    if (color == 0x01c) {
+        printf("OUCH!\r\n");
+    }
+
+    if (color == 0xe0) {
+        printf("GOAL!!!!!!!!!!!!!!!!!!!!\r\n");
+    }
+}
+
 void ModeGame::expandStage(const ModeGame::Stage& stage)
 {
     uint16_t x = 0;
@@ -20,18 +46,34 @@ void ModeGame::expandStage(const ModeGame::Stage& stage)
             }
         }
     }
+
+    m_cursorX = stage.startX;
+    m_cursorY = stage.startY;
 }
 
 ModeBase::Mode ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
+    const uint8_t myColor = 0xfc;
     static bool done = false;
     if (!done) {
         printf("EXPAND!!!!!\r\n");
         expandStage(stage1);
         done = true;
+        fgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
     }
     
-    if (dx!=0)
-        printf("%d\r\n", dx);
+    m_cursorX += dx;
+    m_cursorY += dy;
+    normalizePosition();
+
+    if ((dx != 0) || (dy != 0)) {
+        check();
+        
+        fgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
+
+    }
+        
+
+    
     
     return Mode::Game;
 }
