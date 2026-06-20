@@ -12,10 +12,32 @@ ModeGame::Stage MyStage {
     .compressedData = xdata,
 };
 
+void ModeGame::expandStage(const ModeGame::Stage& stage)
+{
+    uint16_t x = 0;
+    uint16_t y = 0;
+    for (int i=0; i<stage.dataLength; i++) {
+        uint8_t color = stage.compressedData[2*i];
+        uint8_t length = stage.compressedData[2*i+1];
 
-
+        for (int j=0; j<length; j++) {
+            bgBuffer()->setPixel(x, y, color);
+            if (++x>Video::Width) {
+                x=0;
+                y++;
+            }
+        }
+    }
+}
 
 ModeBase::Mode ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
+    static bool done = false;
+    if (!done) {
+        printf("EXPAND!!!!!\r\n");
+        expandStage(stage3);
+        done = true;
+    }
+    
     if (dx!=0)
         printf("%d\r\n", dx);
     

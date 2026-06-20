@@ -16,6 +16,8 @@ private:
     float m_cursorY;
 
     static void normalizePosition(float fx, float fy, int16_t &ix, int16_t &iy);
+
+    void expandStage(const Stage& stage);
     
 public:
     Mode mode() override { return Mode::Game; }
