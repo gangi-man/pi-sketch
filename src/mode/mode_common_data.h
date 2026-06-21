@@ -11,9 +11,9 @@ struct ModeCommonData {
     };
 
 #if 1
-    static ModeCommonData* getInstance();
+    //static ModeCommonData* getInstance();
 
-    ModeCommonData();
+    //ModeCommonData();
 
     uint8_t cursorSpeed;
     bool eraseDrawBuffer;

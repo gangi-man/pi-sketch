@@ -1,6 +1,7 @@
 #include "mode_option.h"
 #include "pico/stdlib.h"
 #include "draw_graphics.h"
+#include "mode_controller.h"
 
 #include <stdio.h>
 
@@ -152,14 +153,16 @@ void ModeOption::enterMode()
     MenuErase.callback = [this] {
         printf("Erase\r\n");
         //bgBuffer()->clear(0x1a);
-        ModeCommonData::getInstance()->eraseDrawBuffer = true;
+        //ModeCommonData::getInstance()->eraseDrawBuffer = true;
+        ModeController::getInstance()->setShouldEraseBackBuffer(true);
         return ModeCommonData::Mode::Option;
     };
     MenuBase.callback = [] {
         printf("Basebasebase\r\n");
         return ModeCommonData::Mode::Option;
     };
-    setSpeed(ModeCommonData::getInstance()->cursorSpeed);
+    //setSpeed(ModeCommonData::getInstance()->cursorSpeed);
+    setSpeed(ModeController::getInstance()->cursorSpeed());
 }
 
 bool ModeOption::checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t y, bool enterButton)
@@ -209,7 +212,8 @@ void ModeOption::setSpeed(uint8_t speed)
 {
     MenuNo1.inverse = MenuNo2.inverse = MenuNo3.inverse = MenuNo4.inverse = MenuNo5.inverse = false;
     MenuNo1.drawn = MenuNo2.drawn= MenuNo3.drawn = MenuNo4.drawn = MenuNo5.drawn = false;
-    ModeCommonData::getInstance()->cursorSpeed = speed;
+    //ModeCommonData::getInstance()->cursorSpeed = speed;
+    ModeController::getInstance()->setCursorSpeed(speed);
     
     switch (speed) {
     case 1:

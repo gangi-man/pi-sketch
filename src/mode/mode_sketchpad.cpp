@@ -1,4 +1,5 @@
 #include "mode_sketchpad.h"
+#include "mode_controller.h"
 #include "draw_graphics.h"
 
 #include <stdio.h>
@@ -8,9 +9,9 @@
 void ModeSketch::enterMode()
 {
     fgBuffer()->clear(0x00);
-    if (ModeCommonData::getInstance()->eraseDrawBuffer) {
+    if (ModeController::getInstance()->shouldEraseBackBuffer()) {
         bgBuffer()->clear(m_backgroundColor);
-        ModeCommonData::getInstance()->eraseDrawBuffer = false;
+        ModeController::getInstance()->setShouldEraseBackBuffer(false);
     }
 }
 
@@ -60,7 +61,7 @@ void ModeSketch::line(int16_t x0, int16_t y0, int16_t x1, int16_t y1) // FIXME! 
 
 float ModeSketch::speedMultiplier()
 {
-    switch (ModeCommonData::getInstance()->cursorSpeed) {
+    switch (ModeController::getInstance()->cursorSpeed()) {
     case 1:
         return 0.3;
     case 2:
