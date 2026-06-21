@@ -5,7 +5,6 @@
 
 
 class ModeBase {
-public:
     
 private:
     FrameBufferType* m_fgBuffer;

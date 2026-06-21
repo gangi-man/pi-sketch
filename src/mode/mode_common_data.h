@@ -4,14 +4,16 @@
 
 struct ModeCommonData {
     enum Mode {
+        None,
         Sketch,
         Game,
         Option
     };
-    
+
+#if 1
     static ModeCommonData* getInstance();
 
-    ModeCommonData() : cursorSpeed(3), eraseDrawBuffer(false) { }
+    ModeCommonData();
 
     uint8_t cursorSpeed;
     bool eraseDrawBuffer;
@@ -19,8 +21,7 @@ struct ModeCommonData {
     Mode currentMode;
     Mode previousMode;
     Mode nextMode;
-};
 
-namespace ModeControl {
-    
+    // ModeBase* updateMode();
+#endif
 };

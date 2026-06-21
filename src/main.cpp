@@ -28,12 +28,17 @@
 #define VREG_VSEL VREG_VOLTAGE_1_20
 #define DVI_TIMING dvi_timing_640x480p_60hz
 
+
+#if 0
 FrameBufferType FrameBufferFront;
 FrameBufferType FrameBufferBack;
 
 ModeOption ModeOptionInstance(&FrameBufferFront, &FrameBufferBack);
 ModeSketch ModeSketchInstance(&FrameBufferFront, &FrameBufferBack);
 ModeGame ModeGameInstance(&FrameBufferFront, &FrameBufferBack);
+#endif
+
+#include "mode/mode_common_data.h"
 
 Button ButtonDismiss(20);
 Button ButtonEnter(26);
@@ -108,6 +113,7 @@ void update_scanlines(ModeBase* mode)
     }
 }
 
+#if 0
 ModeBase* update_mode(ModeBase* currentModePtr, ModeCommonData::Mode nextMode)
 {
     ModeCommonData::Mode currentMode = currentModePtr->mode();
@@ -125,12 +131,15 @@ ModeBase* update_mode(ModeBase* currentModePtr, ModeCommonData::Mode nextMode)
 
     return nextBasePtr;
 }
+#endif
+
 
 int main() {
     stdio_init_all();
     initialize_dvi();
     initialize_switches();
 
+#if 0
     ModeBase* currentModePtr = &ModeSketchInstance;
     ModeSketchInstance.enterMode();
     currentModePtr->fgBuffer()->clear(0x00);
@@ -142,6 +151,11 @@ int main() {
 
     currentModePtr = &ModeGameInstance;
     currentModePtr->bgBuffer()->clear(0xff-0xe0);
+    ModeBase* currentModePtr = &ModeSketchInstance;
+#endif
+    //ModeBase* currentModePtr = ModeCommonData::getInstance()->updateMode();
+    ModeBase* currentModePtr = 0; //FIXME
+    
     while(true) {
         update_scanlines(currentModePtr);
         wait_until_last_scanline();
@@ -152,7 +166,7 @@ int main() {
                                                                -RotarySwitchRight.getValue(),
                                                                enterState, 
                                                                dismissState);
-        currentModePtr = update_mode(currentModePtr, nextMode);
+        // currentModePtr = update_mode(currentModePtr, nextMode);
         
 
         RotarySwitchLeft.setValue(0);
