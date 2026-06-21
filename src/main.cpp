@@ -20,6 +20,7 @@
 #include "rotary_encoder.h"
 
 #include "pixel_data.h"
+
 #include "mode/mode_option.h"
 #include "mode/mode_sketchpad.h"
 #include "mode/mode_game.h"
@@ -107,17 +108,17 @@ void update_scanlines(ModeBase* mode)
     }
 }
 
-ModeBase* update_mode(ModeBase* currentModePtr, ModeBase::Mode nextMode)
+ModeBase* update_mode(ModeBase* currentModePtr, ModeCommonData::Mode nextMode)
 {
-    ModeBase::Mode currentMode = currentModePtr->mode();
+    ModeCommonData::Mode currentMode = currentModePtr->mode();
     if (currentMode == nextMode)
         return currentModePtr;
 
     ModeBase* nextBasePtr = &ModeSketchInstance;
-    if (nextMode==ModeBase::Sketch) {
+    if (nextMode==ModeCommonData::Mode::Sketch) {
         nextBasePtr = &ModeSketchInstance;
         ModeSketchInstance.enterMode();
-    } else if (nextMode==ModeBase::Option) {
+    } else if (nextMode==ModeCommonData::Mode::Option) {
         nextBasePtr = &ModeOptionInstance;
         ModeOptionInstance.enterMode();
     }
@@ -147,10 +148,10 @@ int main() {
 
         bool enterState = ButtonEnter.update();
         bool dismissState = ButtonDismiss.update();
-        ModeBase::Mode nextMode = currentModePtr->update(RotarySwitchLeft.getValue(),
-                                                         -RotarySwitchRight.getValue(),
-                                                         enterState, 
-                                                         dismissState);
+        ModeCommonData::Mode nextMode = currentModePtr->update(RotarySwitchLeft.getValue(),
+                                                               -RotarySwitchRight.getValue(),
+                                                               enterState, 
+                                                               dismissState);
         currentModePtr = update_mode(currentModePtr, nextMode);
         
 

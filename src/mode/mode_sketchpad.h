@@ -16,7 +16,7 @@ class ModeSketch : public ModeBase {
     void line(int16_t x0, int16_t y0, int16_t x1, int16_t y1);
     
 public:
-    Mode mode() override { return Mode::Sketch; }
+    ModeCommonData::Mode mode() override { return ModeCommonData::Mode::Sketch; }
     
     ModeSketch(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
         ModeBase(fgBuffer, bgBuffer),
@@ -26,5 +26,5 @@ public:
         m_backgroundColor(0x03) { }
 
     void enterMode();
-    Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
+    ModeCommonData::Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
 };

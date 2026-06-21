@@ -27,11 +27,11 @@ private:
     void check();
     
 public:
-    Mode mode() override { return Mode::Game; }
+    ModeCommonData::Mode mode() override { return ModeCommonData::Mode::Game; }
 
     ModeGame(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
         ModeBase(fgBuffer, bgBuffer)
         {}
 
-    ModeBase::Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
+    ModeCommonData::Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
 };

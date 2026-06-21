@@ -1,6 +1,5 @@
 #include "mode_option.h"
 #include "pico/stdlib.h"
-//#include "video_configuration.h"
 #include "draw_graphics.h"
 
 #include <stdio.h>
@@ -132,33 +131,33 @@ void ModeOption::enterMode()
     m_cursorX = Video::Width / 2;
     m_cursorY = Video::Height / 2;
 
-    MenuNo1.callback = [this] { setSpeed(1); return Option; };
-    MenuNo2.callback = [this] { setSpeed(2); return Option; };
-    MenuNo3.callback = [this] { setSpeed(3); return Option; };
-    MenuNo4.callback = [this] { setSpeed(4); return Option; };
-    MenuNo5.callback = [this] { setSpeed(5); return Option; };
+    MenuNo1.callback = [this] { setSpeed(1); return ModeCommonData::Mode::Option; };
+    MenuNo2.callback = [this] { setSpeed(2); return ModeCommonData::Mode::Option; };
+    MenuNo3.callback = [this] { setSpeed(3); return ModeCommonData::Mode::Option; };
+    MenuNo4.callback = [this] { setSpeed(4); return ModeCommonData::Mode::Option; };
+    MenuNo5.callback = [this] { setSpeed(5); return ModeCommonData::Mode::Option; };
 
     MenuGame.callback = [] {
         printf("HELLO GAME CALLBACK\r\n");
-        return Option;
+        return ModeCommonData::Mode::Option;
     };
     MenuDraw.callback = [] {
         printf("HELLO Draw CALLBACK\r\n");
-        return Option;
+        return ModeCommonData::Mode::Option;
     };
     MenuDraw.callback = [] {
         printf("HELLO Draw CALLBACK\r\n");
-        return Sketch;
+        return ModeCommonData::Mode::Sketch;
     };
     MenuErase.callback = [this] {
         printf("Erase\r\n");
         //bgBuffer()->clear(0x1a);
         ModeCommonData::getInstance()->eraseDrawBuffer = true;
-        return Option;
+        return ModeCommonData::Mode::Option;
     };
     MenuBase.callback = [] {
         printf("Basebasebase\r\n");
-        return Option;
+        return ModeCommonData::Mode::Option;
     };
     setSpeed(ModeCommonData::getInstance()->cursorSpeed);
 }
@@ -183,7 +182,7 @@ bool ModeOption::checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t
     return false;
 }
 
-ModeBase::Mode ModeOption::updateOverlap(bool enterButton)
+ModeCommonData::Mode ModeOption::updateOverlap(bool enterButton)
 {
     if (checkOverlap(MenuNo1, m_cursorX, m_cursorY, enterButton) && enterButton)
         return MenuNo1.callback();
@@ -203,7 +202,7 @@ ModeBase::Mode ModeOption::updateOverlap(bool enterButton)
     if (checkOverlap(MenuErase, m_cursorX, m_cursorY, enterButton) && enterButton)
         return MenuErase.callback();
 
-    return Mode::Option;
+    return ModeCommonData::Mode::Option;
 }
 
 void ModeOption::setSpeed(uint8_t speed)
@@ -258,7 +257,7 @@ void ModeOption::updateScreen()
 }
 
 
-ModeBase::Mode ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
+ModeCommonData::Mode ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
 {
     const int16_t MenuMinX = 100 + 37;
     const int16_t MenuMaxX = 225 + 37;
@@ -277,7 +276,7 @@ ModeBase::Mode ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismi
     if (m_cursorY >= MenuMaxY)
         m_cursorY = MenuMaxY;
 
-    ModeBase::Mode nextMode =updateOverlap(enter);
+    ModeCommonData::Mode nextMode = updateOverlap(enter);
     updateScreen();
 
     return nextMode;

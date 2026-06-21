@@ -18,13 +18,13 @@ public:
         bool blink;
         bool drawn;
 
-        std::function<ModeBase::Mode(void)> callback;
+        std::function<ModeCommonData::Mode(void)> callback;
     };
 
     int16_t m_cursorX;
     int16_t m_cursorY;
 
-    Mode m_displayMode;
+    ModeCommonData::Mode m_displayMode;
 
 private:
     int64_t m_blinkTime;
@@ -33,16 +33,16 @@ private:
     void updateScreen();
 
     bool checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t y, bool enterButton);
-    ModeBase::Mode updateOverlap(bool enterButton);
+    ModeCommonData::Mode updateOverlap(bool enterButton);
     void setSpeed(uint8_t speed);
     
 public:
     ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
         ModeBase(fgBuffer, bgBuffer),
-        m_displayMode(Mode::Sketch) { }
+        m_displayMode(ModeCommonData::Mode::Sketch) { }
     
-    Mode mode() override { return Mode::Option; }
+    ModeCommonData::Mode mode() override { return ModeCommonData::Mode::Option; }
         
     void enterMode();
-    Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
+    ModeCommonData::Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
 };
