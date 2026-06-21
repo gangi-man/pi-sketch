@@ -1,4 +1,5 @@
 #pragma once
+#include "project_configuration.h"
 #include <stdint.h>
 
 template<int WIDTH, int HEIGHT> class FrameBuffer {
@@ -84,3 +85,7 @@ void FrameBuffer<WIDTH, HEIGHT>::clear(uint8_t color)
         for (uint16_t x=0; x<WIDTH; x++)
             m_buffer[y][x] = color;
 }
+
+
+using FrameBufferType = FrameBuffer<Video::Width, Video::Height>;
+//using FrameBufferType = FrameBuffer<320, 240>;

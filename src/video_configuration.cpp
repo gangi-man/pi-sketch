@@ -1,4 +1,4 @@
-#include "video_configuration.h"
+#include "project_configuration.h"
 
 GlobalState GlobalStateInstance;
 

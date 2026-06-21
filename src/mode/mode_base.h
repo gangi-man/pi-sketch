@@ -1,6 +1,5 @@
 #pragma once
 #include <stdint.h>
-#include "video_configuration.h"
 #include "frame_buffer.h"
 
 

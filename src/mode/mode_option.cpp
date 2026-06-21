@@ -1,6 +1,6 @@
-#include "mode/mode_option.h"
+#include "mode_option.h"
 #include "pico/stdlib.h"
-#include "video_configuration.h"
+//#include "video_configuration.h"
 #include "draw_graphics.h"
 
 #include <stdio.h>

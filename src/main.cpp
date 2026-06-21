@@ -13,7 +13,7 @@
 #include "dvi_serialiser.h"
 #include "common_dvi_pin_configs.h"
 
-#include "video_configuration.h"
+//#include "video_configuration.h"
 #include "frame_buffer.h"
 #include "draw_graphics.h"
 #include "button.h"
