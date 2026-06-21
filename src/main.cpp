@@ -14,7 +14,7 @@
 #include "common_dvi_pin_configs.h"
 
 #include "video_configuration.h"
-#include "buffer.h"
+#include "frame_buffer.h"
 #include "draw_graphics.h"
 #include "button.h"
 #include "rotary_encoder.h"

@@ -1,6 +1,7 @@
 #pragma once
 #include <stdint.h>
-#include "buffer.h"
+#include "frame_buffer.h"
+
 
 namespace Video {
     static inline constexpr uint16_t Width = 320;
