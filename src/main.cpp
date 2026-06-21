@@ -20,9 +20,9 @@
 #include "rotary_encoder.h"
 
 #include "pixel_data.h"
-#include "mode_option.h"
-#include "mode_sketchpad.h"
-#include "mode_game.h"
+#include "mode/mode_option.h"
+#include "mode/mode_sketchpad.h"
+#include "mode/mode_game.h"
 
 #define VREG_VSEL VREG_VOLTAGE_1_20
 #define DVI_TIMING dvi_timing_640x480p_60hz

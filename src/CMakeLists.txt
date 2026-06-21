@@ -20,11 +20,13 @@ add_executable( ${PROJECT_NAME}
 	main.cpp
 	rotary_encoder.cpp
 	button.cpp
-	mode_sketchpad.cpp
-	mode_option.cpp
-	mode_game.cpp	
 	video_configuration.cpp
+	mode/mode_sketchpad.cpp
+	mode/mode_option.cpp
+	mode/mode_game.cpp
 	)
+
+target_include_directories( ${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 target_link_libraries( ${PROJECT_NAME}
        	pico_stdlib
