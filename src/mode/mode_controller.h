@@ -18,6 +18,7 @@ class ModeController {
     
 public:
     static ModeController* getInstance();
+    static ModeBase* modeToPointer(ModeCommonData::Mode mode);
 
     bool shouldEraseFrontBuffer() { return m_shouldEraseFrontBuffer; }
     bool shouldEraseBackBuffer() { return m_shouldEraseBackBuffer; }
@@ -36,4 +37,5 @@ public:
     
     ModeController();
 
+    ModeBase* updateMode();
 };

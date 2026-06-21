@@ -8,9 +8,9 @@
 FrameBufferType FrameBufferFront;
 FrameBufferType FrameBufferBack;
 
-ModeOption ModeOptionInstance(&FrameBufferFront, &FrameBufferBack);
 ModeSketch ModeSketchInstance(&FrameBufferFront, &FrameBufferBack);
 ModeGame ModeGameInstance(&FrameBufferFront, &FrameBufferBack);
+ModeOption ModeOptionInstance(&FrameBufferFront, &FrameBufferBack);
 
 
 static ModeController ModeControllerInstance;
@@ -18,6 +18,19 @@ static ModeController ModeControllerInstance;
 ModeController* ModeController::getInstance()
 {
     return &ModeControllerInstance;
+}
+
+ModeBase* ModeController::modeToPointer(ModeCommonData::Mode mode)
+{
+    switch (mode) {
+    case ModeCommonData::Sketch:
+        return &ModeSketchInstance;
+    case ModeCommonData::Game:
+        return &ModeGameInstance;
+    case ModeCommonData::Option:
+    default:
+        return &ModeOptionInstance;
+    }
 }
 
 
@@ -29,4 +42,16 @@ ModeController::ModeController()
       m_previousMode(ModeCommonData::Mode::Sketch),
       m_nextMode(ModeCommonData::Mode::None)
 {
+}
+
+ModeBase* ModeController::updateMode()
+{
+    if (m_nextMode == ModeCommonData::Mode::None)
+        return modeToPointer(m_currentMode);
+
+    m_previousMode = m_currentMode;
+    m_currentMode = m_nextMode;
+    m_nextMode = ModeCommonData::Mode::None;
+
+    return modeToPointer(m_currentMode);
 }

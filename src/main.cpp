@@ -21,15 +21,18 @@
 
 #include "pixel_data.h"
 
-#include "mode/mode_option.h"
-#include "mode/mode_sketchpad.h"
-#include "mode/mode_game.h"
+
+#include "mode/mode_controller.h"
 
 #define VREG_VSEL VREG_VOLTAGE_1_20
 #define DVI_TIMING dvi_timing_640x480p_60hz
 
 
 #if 0
+#include "mode/mode_option.h"
+#include "mode/mode_sketchpad.h"
+#include "mode/mode_game.h"
+
 FrameBufferType FrameBufferFront;
 FrameBufferType FrameBufferBack;
 
@@ -113,26 +116,6 @@ void update_scanlines(ModeBase* mode)
     }
 }
 
-#if 0
-ModeBase* update_mode(ModeBase* currentModePtr, ModeCommonData::Mode nextMode)
-{
-    ModeCommonData::Mode currentMode = currentModePtr->mode();
-    if (currentMode == nextMode)
-        return currentModePtr;
-
-    ModeBase* nextBasePtr = &ModeSketchInstance;
-    if (nextMode==ModeCommonData::Mode::Sketch) {
-        nextBasePtr = &ModeSketchInstance;
-        ModeSketchInstance.enterMode();
-    } else if (nextMode==ModeCommonData::Mode::Option) {
-        nextBasePtr = &ModeOptionInstance;
-        ModeOptionInstance.enterMode();
-    }
-
-    return nextBasePtr;
-}
-#endif
-
 
 int main() {
     stdio_init_all();
@@ -154,7 +137,7 @@ int main() {
     ModeBase* currentModePtr = &ModeSketchInstance;
 #endif
     //ModeBase* currentModePtr = ModeCommonData::getInstance()->updateMode();
-    ModeBase* currentModePtr = 0; //FIXME
+    ModeBase* currentModePtr = ModeController::getInstance()->updateMode();
     
     while(true) {
         update_scanlines(currentModePtr);
