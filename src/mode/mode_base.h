@@ -1,6 +1,7 @@
 #pragma once
 #include <stdint.h>
 #include "frame_buffer.h"
+#include "mode_common_data.h"
 
 
 class ModeBase {

@@ -8,9 +8,9 @@
 void ModeSketch::enterMode()
 {
     fgBuffer()->clear(0x00);
-    if (GlobalState::getInstance()->eraseDrawBuffer) {
+    if (ModeCommonData::getInstance()->eraseDrawBuffer) {
         bgBuffer()->clear(m_backgroundColor);
-        GlobalState::getInstance()->eraseDrawBuffer = false;
+        ModeCommonData::getInstance()->eraseDrawBuffer = false;
     }
 }
 
@@ -60,7 +60,7 @@ void ModeSketch::line(int16_t x0, int16_t y0, int16_t x1, int16_t y1) // FIXME! 
 
 float ModeSketch::speedMultiplier()
 {
-    switch (GlobalState::getInstance()->cursorSpeed) {
+    switch (ModeCommonData::getInstance()->cursorSpeed) {
     case 1:
         return 0.3;
     case 2:

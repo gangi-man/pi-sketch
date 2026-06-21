@@ -153,14 +153,14 @@ void ModeOption::enterMode()
     MenuErase.callback = [this] {
         printf("Erase\r\n");
         //bgBuffer()->clear(0x1a);
-        GlobalState::getInstance()->eraseDrawBuffer = true;
+        ModeCommonData::getInstance()->eraseDrawBuffer = true;
         return Option;
     };
     MenuBase.callback = [] {
         printf("Basebasebase\r\n");
         return Option;
     };
-    setSpeed(GlobalState::getInstance()->cursorSpeed);
+    setSpeed(ModeCommonData::getInstance()->cursorSpeed);
 }
 
 bool ModeOption::checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t y, bool enterButton)
@@ -210,7 +210,7 @@ void ModeOption::setSpeed(uint8_t speed)
 {
     MenuNo1.inverse = MenuNo2.inverse = MenuNo3.inverse = MenuNo4.inverse = MenuNo5.inverse = false;
     MenuNo1.drawn = MenuNo2.drawn= MenuNo3.drawn = MenuNo4.drawn = MenuNo5.drawn = false;
-    GlobalState::getInstance()->cursorSpeed = speed;
+    ModeCommonData::getInstance()->cursorSpeed = speed;
     
     switch (speed) {
     case 1:

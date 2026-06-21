@@ -2,6 +2,7 @@
 #include "project_configuration.h"
 #include <stdint.h>
 
+
 template<int WIDTH, int HEIGHT> class FrameBuffer {
     static bool gradation_table_init;
     static uint8_t gradation_table_x[WIDTH];
@@ -88,4 +89,3 @@ void FrameBuffer<WIDTH, HEIGHT>::clear(uint8_t color)
 
 
 using FrameBufferType = FrameBuffer<Video::Width, Video::Height>;
-//using FrameBufferType = FrameBuffer<320, 240>;

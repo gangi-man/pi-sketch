@@ -7,6 +7,7 @@ namespace Video {
     static inline constexpr uint16_t Height = 240;
 }
 
+#if 0
 struct GlobalState {
     static GlobalState* getInstance();
 
@@ -15,3 +16,4 @@ struct GlobalState {
     uint8_t cursorSpeed;
     bool eraseDrawBuffer;
 };
+#endif
