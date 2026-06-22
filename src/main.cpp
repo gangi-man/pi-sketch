@@ -134,8 +134,6 @@ int main() {
                                                                -RotarySwitchRight.getValue(),
                                                                enterState, 
                                                                dismissState);
-        // currentModePtr = update_mode(currentModePtr, nextMode);
-
         RotarySwitchLeft.setValue(0);
         RotarySwitchRight.setValue(0);
     }

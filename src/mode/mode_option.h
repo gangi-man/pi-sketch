@@ -9,7 +9,7 @@ class ModeOption : public ModeBase {
 public:
     static const uint64_t BlinkIntervalUS = 500*1000;
     
-    struct ImagePosition {
+    struct DisplayElement {
         const PixelData* pixel_data;
         int16_t x;
         int16_t y;
@@ -29,10 +29,10 @@ public:
 private:
     int64_t m_blinkTime;
     
-    void drawOptionImage(ImagePosition& imagePosition, bool blinkUpdate, bool blinkState);
+    void drawOptionImage(DisplayElement& imagePosition, bool blinkUpdate, bool blinkState);
     void updateScreen();
 
-    bool checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t y, bool enterButton);
+    bool checkOverlap(DisplayElement& imagePosition, uint16_t x, uint16_t y, bool enterButton);
     ModeCommonData::Mode updateOverlap(bool enterButton);
     void setSpeed(uint8_t speed);
     

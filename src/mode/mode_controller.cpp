@@ -40,7 +40,7 @@ ModeController::ModeController()
       m_shouldEraseBackBuffer(true),
       m_currentMode(ModeCommonData::Mode::Sketch),
       m_previousMode(ModeCommonData::Mode::Sketch),
-      m_nextMode(ModeCommonData::Mode::Sketch)
+      m_nextMode(ModeCommonData::Mode::Option)
 {
 }
 

@@ -6,7 +6,7 @@
 #include <stdio.h>
 
 
-ModeOption::ImagePosition MenuBase = {
+ModeOption::DisplayElement MenuBase = {
     .pixel_data = &PixelData_menu,
     .x = 37,
     .y = 70,
@@ -14,7 +14,7 @@ ModeOption::ImagePosition MenuBase = {
     .blink = false,
 };
 
-ModeOption::ImagePosition MenuGame = {
+ModeOption::DisplayElement MenuGame = {
     .pixel_data = &PixelData_menu_game,
     .x = 126,
     .y = 107,
@@ -22,7 +22,7 @@ ModeOption::ImagePosition MenuGame = {
     .blink = false,
 };
 
-ModeOption::ImagePosition MenuDraw = {
+ModeOption::DisplayElement MenuDraw = {
     .pixel_data = &PixelData_menu_draw,
     .x = 200,
     .y = 107,
@@ -30,7 +30,7 @@ ModeOption::ImagePosition MenuDraw = {
     .blink = false,
 };
 
-ModeOption::ImagePosition MenuErase = {
+ModeOption::DisplayElement MenuErase = {
     .pixel_data = &PixelData_menu_erase,
     .x = 47,
     .y = 140,
@@ -38,7 +38,7 @@ ModeOption::ImagePosition MenuErase = {
     .blink = false,
 };
 
-ModeOption::ImagePosition MenuNo1 = {
+ModeOption::DisplayElement MenuNo1 = {
     .pixel_data = &PixelData_menu_1,
     .x = 136,
     .y = 74,
@@ -46,7 +46,7 @@ ModeOption::ImagePosition MenuNo1 = {
     .blink = false,
 };
 
-ModeOption::ImagePosition MenuNo2 = {
+ModeOption::DisplayElement MenuNo2 = {
     .pixel_data = &PixelData_menu_2,
     .x = 162,
     .y = 74,
@@ -54,7 +54,7 @@ ModeOption::ImagePosition MenuNo2 = {
     .blink = false,
 };
 
-ModeOption::ImagePosition MenuNo3 = {
+ModeOption::DisplayElement MenuNo3 = {
     .pixel_data = &PixelData_menu_3,
     .x = 188,
     .y = 74,
@@ -62,7 +62,7 @@ ModeOption::ImagePosition MenuNo3 = {
     .blink = false,
 };
 
-ModeOption::ImagePosition MenuNo4 = {
+ModeOption::DisplayElement MenuNo4 = {
     .pixel_data = &PixelData_menu_4,
     .x = 214,
     .y = 74,
@@ -70,7 +70,7 @@ ModeOption::ImagePosition MenuNo4 = {
     .blink = false,
 };
 
-ModeOption::ImagePosition MenuNo5 = {
+ModeOption::DisplayElement MenuNo5 = {
     .pixel_data = &PixelData_menu_5,
     .x = 240,
     .y = 74,
@@ -78,8 +78,15 @@ ModeOption::ImagePosition MenuNo5 = {
     .blink = false,
 };
 
+ModeOption::DisplayElement* DisplayElements[] =
+{
+    &MenuNo4,
+    &MenuNo5
+};
 
-void ModeOption::drawOptionImage(ImagePosition& imagePosition, bool blinkUpdate, bool blinkState)
+
+
+void ModeOption::drawOptionImage(DisplayElement& imagePosition, bool blinkUpdate, bool blinkState)
 {
     if (blinkUpdate && imagePosition.blink) {
         if (blinkState)
@@ -165,7 +172,7 @@ void ModeOption::enterMode()
     setSpeed(ModeController::getInstance()->cursorSpeed());
 }
 
-bool ModeOption::checkOverlap(ImagePosition& imagePosition, uint16_t x, uint16_t y, bool enterButton)
+bool ModeOption::checkOverlap(DisplayElement& imagePosition, uint16_t x, uint16_t y, bool enterButton)
 {
     if ((imagePosition.x < x) && (x < imagePosition.x + imagePosition.pixel_data->width) &&
         (imagePosition.y < y) && (y < imagePosition.y + imagePosition.pixel_data->height)) {
