@@ -213,9 +213,13 @@ ModeCommonData::Mode ModeOption::updateOverlap(bool enterButton)
 
 void ModeOption::setSpeed(uint8_t speed)
 {
-    MenuNo1.inverse = MenuNo2.inverse = MenuNo3.inverse = MenuNo4.inverse = MenuNo5.inverse = false;
-    MenuNo1.drawn = MenuNo2.drawn= MenuNo3.drawn = MenuNo4.drawn = MenuNo5.drawn = false;
+    const uint MenuNo1Index = 4;
+    
     ModeController::getInstance()->setCursorSpeed(speed);
+    for (uint i=MenuNo1Index; i<DisplayElementCount; i++) {
+        DisplayElements[i]->drawn = false;
+        DisplayElements[i]->inverse = false;
+    }
     
     switch (speed) {
     case 1:
