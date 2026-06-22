@@ -32,7 +32,7 @@ private:
     void drawOptionImage(DisplayElement& imagePosition, bool blinkUpdate, bool blinkState);
     void updateScreen();
 
-    bool checkOverlap(DisplayElement& imagePosition, uint16_t x, uint16_t y, bool enterButton);
+    uint32_t findNearestDisplayElement();
     ModeCommonData::Mode updateOverlap(bool enterButton);
     void setSpeed(uint8_t speed);
     

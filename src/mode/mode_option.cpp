@@ -2,6 +2,8 @@
 #include "pico/stdlib.h"
 #include "draw_graphics.h"
 #include "mode_controller.h"
+#include <cstdint>
+#include <cmath>
 
 #include <stdio.h>
 
@@ -78,7 +80,7 @@ ModeOption::DisplayElement MenuNo5 = {
     .blink = false,
 };
 
-constexpr uint DisplayElementCount = 9;
+constexpr uint32_t DisplayElementCount = 9;
 
 ModeOption::DisplayElement* DisplayElements[DisplayElementCount] =
 {
@@ -130,7 +132,7 @@ void ModeOption::enterMode()
 {
     fgBuffer()->clear(0x00);
 
-    for(uint i=0; i<DisplayElementCount; i++)
+    for(uint32_t i=0; i<DisplayElementCount; i++)
         DisplayElements[i]->drawn = false;
 
     m_blinkTime = time_us_64();
@@ -164,50 +166,51 @@ void ModeOption::enterMode()
         printf("Basebasebase\r\n");
         return ModeCommonData::Mode::Option;
     };
-    //setSpeed(ModeCommonData::getInstance()->cursorSpeed);
     setSpeed(ModeController::getInstance()->cursorSpeed());
 }
 
-bool ModeOption::checkOverlap(DisplayElement& imagePosition, uint16_t x, uint16_t y, bool enterButton)
+uint32_t ModeOption::findNearestDisplayElement()
 {
-    if ((imagePosition.x < x) && (x < imagePosition.x + imagePosition.pixel_data->width) &&
-        (imagePosition.y < y) && (y < imagePosition.y + imagePosition.pixel_data->height)) {
-        imagePosition.blink = true;
+    uint32_t found = 0;
+    uint32_t distance = UINT32_MAX;
+    for (uint32_t i=1; i<DisplayElementCount; i++)
+    {
+        DisplayElement &e = *DisplayElements[i];
 
-        return true;
-        /*
-        if (enterButton)
-            imagePosition.callback();
-        */
-    } else {
-        if (imagePosition.blink) {
-            imagePosition.drawn = false;
-            imagePosition.blink = false;
+        int32_t w = e.pixel_data->width;
+        int32_t h = e.pixel_data->height;
+        if ((e.x < m_cursorX) && (m_cursorX < e.x+w) &&
+            (e.y < m_cursorY) && (m_cursorY < e.y+h))
+            return i;
+        
+        int32_t cx = e.x + w/2;
+        int32_t cy = e.y + h/2;
+        uint32_t d = std::abs(cx - m_cursorX) + std::abs(cy - m_cursorY);
+        if (d < distance) {
+            distance = d;
+            found = i;
         }
     }
-    return false;
+
+    return found;
 }
 
 ModeCommonData::Mode ModeOption::updateOverlap(bool enterButton)
 {
-    if (checkOverlap(MenuNo1, m_cursorX, m_cursorY, enterButton) && enterButton)
-        return MenuNo1.callback();
-    if (checkOverlap(MenuNo2, m_cursorX, m_cursorY, enterButton) && enterButton)
-        return MenuNo2.callback();
-    if (checkOverlap(MenuNo3, m_cursorX, m_cursorY, enterButton) && enterButton)
-        return MenuNo3.callback();
-    if (checkOverlap(MenuNo4, m_cursorX, m_cursorY, enterButton) && enterButton)
-        return MenuNo4.callback();
-    if (checkOverlap(MenuNo5, m_cursorX, m_cursorY, enterButton) && enterButton)
-        return MenuNo5.callback();
-
-    if (checkOverlap(MenuGame, m_cursorX, m_cursorY, enterButton) && enterButton)
-        return MenuGame.callback();
-    if (checkOverlap(MenuDraw, m_cursorX, m_cursorY, enterButton) && enterButton)
-        return MenuDraw.callback();
-    if (checkOverlap(MenuErase, m_cursorX, m_cursorY, enterButton) && enterButton)
-        return MenuErase.callback();
-
+    uint32_t found = findNearestDisplayElement();
+    for (uint32_t i=1; i<DisplayElementCount; i++) {
+        DisplayElement& e = *DisplayElements[i];
+        if (i==found) {
+            e.blink = true;
+            if (enterButton)
+                e.callback();
+        } else {
+            if (e.blink)
+                e.drawn = false;
+            e.blink = false;
+        }
+    }
+    
     return ModeCommonData::Mode::Option;
 }
 
@@ -264,8 +267,8 @@ ModeCommonData::Mode ModeOption::update(int16_t dx, int16_t dy, bool enter, bool
     const int16_t MenuMinY = 6 + 70;
     const int16_t MenuMaxY = 93 + 70;
 
-    m_cursorX += dx * 26;
-    m_cursorY += dy * 26;
+    m_cursorX += dx * 9;
+    m_cursorY += dy * 9;
     if (m_cursorX < MenuMinX)
         m_cursorX = MenuMinX;
     if (m_cursorX >= MenuMaxX)
