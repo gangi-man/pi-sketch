@@ -36,11 +36,11 @@ ModeBase* ModeController::modeToPointer(ModeCommonData::Mode mode)
 
 ModeController::ModeController()
     : m_cursorSpeed(3),
-      m_shouldEraseFrontBuffer(false),
-      m_shouldEraseBackBuffer(false),
+      m_shouldEraseFrontBuffer(true),
+      m_shouldEraseBackBuffer(true),
       m_currentMode(ModeCommonData::Mode::Sketch),
       m_previousMode(ModeCommonData::Mode::Sketch),
-      m_nextMode(ModeCommonData::Mode::None)
+      m_nextMode(ModeCommonData::Mode::Sketch)
 {
 }
 
@@ -53,5 +53,8 @@ ModeBase* ModeController::updateMode()
     m_currentMode = m_nextMode;
     m_nextMode = ModeCommonData::Mode::None;
 
-    return modeToPointer(m_currentMode);
+    ModeBase* modePtr = modeToPointer(m_currentMode);
+    modePtr->enterMode();
+
+    return modePtr;
 }

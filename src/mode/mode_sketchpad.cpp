@@ -13,6 +13,10 @@ void ModeSketch::enterMode()
         bgBuffer()->clear(m_backgroundColor);
         ModeController::getInstance()->setShouldEraseBackBuffer(false);
     }
+
+    int16_t x, y;
+    normalizePosition(m_cursorX, m_cursorY, x, y);
+    bgBuffer()->setPixel(x, y, m_drawColor);
 }
 
 inline void swap16_t(int16_t &a, int16_t &b) {
@@ -114,7 +118,7 @@ ModeCommonData::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool
     }
 
     if (dismiss) {
-        printf("GO TO OPTION");
+        ModeController::getInstance()->setNextMode(ModeCommonData::Mode::Option);
         return ModeCommonData::Mode::Option;
     }
     return ModeCommonData::Mode::Sketch;

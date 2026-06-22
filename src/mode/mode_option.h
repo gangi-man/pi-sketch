@@ -43,6 +43,6 @@ public:
     
     ModeCommonData::Mode mode() override { return ModeCommonData::Mode::Option; }
         
-    void enterMode();
     ModeCommonData::Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
+    void enterMode() override;
 };

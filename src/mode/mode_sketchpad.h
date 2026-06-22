@@ -25,6 +25,6 @@ public:
         m_drawColor(0xff),
         m_backgroundColor(0x03) { }
 
-    void enterMode();
+    void enterMode() override;
     ModeCommonData::Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
 };

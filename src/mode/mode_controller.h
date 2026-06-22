@@ -20,6 +20,8 @@ public:
     static ModeController* getInstance();
     static ModeBase* modeToPointer(ModeCommonData::Mode mode);
 
+    ModeController();
+
     bool shouldEraseFrontBuffer() { return m_shouldEraseFrontBuffer; }
     bool shouldEraseBackBuffer() { return m_shouldEraseBackBuffer; }
 
@@ -34,8 +36,10 @@ public:
         if (m_cursorSpeed > CursorSpeedMax)
             m_cursorSpeed = CursorSpeedMax;
     }
-    
-    ModeController();
 
     ModeBase* updateMode();
+    void setNextMode(ModeCommonData::Mode nextMode) { m_nextMode = nextMode; }
+    ModeCommonData::Mode currentMode() { return m_currentMode; }
+    ModeCommonData::Mode previousMode() { return m_previousMode; }
+    ModeCommonData::Mode nextMode() { return m_nextMode; }
 };

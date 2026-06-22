@@ -122,24 +122,9 @@ int main() {
     initialize_dvi();
     initialize_switches();
 
-#if 0
-    ModeBase* currentModePtr = &ModeSketchInstance;
-    ModeSketchInstance.enterMode();
-    currentModePtr->fgBuffer()->clear(0x00);
-    currentModePtr->bgBuffer()->clear(0x01c);    
-    printf("test: %dx%d\r\n", PixelData_testface_png.width, PixelData_testface_png.height);
-
-    //currentModePtr = &ModeOptionInstance;
-    //ModeOptionInstance.enterMode();
-
-    currentModePtr = &ModeGameInstance;
-    currentModePtr->bgBuffer()->clear(0xff-0xe0);
-    ModeBase* currentModePtr = &ModeSketchInstance;
-#endif
-    //ModeBase* currentModePtr = ModeCommonData::getInstance()->updateMode();
-    ModeBase* currentModePtr = ModeController::getInstance()->updateMode();
-    
     while(true) {
+        ModeBase* currentModePtr = ModeController::getInstance()->updateMode();
+        
         update_scanlines(currentModePtr);
         wait_until_last_scanline();
 
@@ -150,7 +135,6 @@ int main() {
                                                                enterState, 
                                                                dismissState);
         // currentModePtr = update_mode(currentModePtr, nextMode);
-        
 
         RotarySwitchLeft.setValue(0);
         RotarySwitchRight.setValue(0);

@@ -3,6 +3,7 @@
 #include "frame_buffer.h"
 #include "mode_common_data.h"
 
+#include <stdio.h>
 
 class ModeBase {
     
@@ -24,7 +25,7 @@ public:
 
     virtual ModeCommonData::Mode mode() = 0;
 
-    // virtual void enterMode() = 0;
+    virtual void enterMode() = 0;
     // virtual void exitMode() = 0;
     virtual ModeCommonData::Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) = 0;
 };
