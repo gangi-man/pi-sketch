@@ -129,18 +129,9 @@ void ModeOption::drawOptionImage(DisplayElement& imagePosition, bool blinkUpdate
 void ModeOption::enterMode()
 {
     fgBuffer()->clear(0x00);
-    
-    MenuBase.drawn = false;
 
-    MenuNo1.drawn = false;
-    MenuNo2.drawn = false;
-    MenuNo3.drawn = false;
-    MenuNo4.drawn = false;
-    MenuNo5.drawn = false;
-
-    MenuGame.drawn = false;
-    MenuDraw.drawn = false;
-    MenuErase.drawn = false;
+    for(uint i=0; i<DisplayElementCount; i++)
+        DisplayElements[i]->drawn = false;
 
     m_blinkTime = time_us_64();
 
