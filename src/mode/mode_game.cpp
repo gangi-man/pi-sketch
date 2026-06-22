@@ -1,5 +1,6 @@
 #include "mode_game.h"
 #include "mode_game_data.h"
+#include "mode_controller.h"
 
 #include <stdio.h>
 
@@ -51,6 +52,10 @@ void ModeGame::expandStage(const ModeGame::Stage& stage)
     m_cursorY = stage.startY;
 }
 
+void ModeGame::enterMode() {
+    fgBuffer()->clear();
+}
+
 void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
     const uint8_t myColor = 0xfc;
     static bool done = false;
@@ -63,9 +68,9 @@ void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
         expandStage(stage5);        
         
         done = true;
-        fgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
+        bgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
     }
-    
+
     m_cursorX += dx;
     m_cursorY += dy;
     normalizePosition();
@@ -73,7 +78,9 @@ void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
     if ((dx != 0) || (dy != 0)) {
         check();
         
-        fgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
-
+        bgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
     }
+
+    if (dismiss)
+        ModeController::getInstance()->setNextMode(ModeBase::Mode::Option);
 }
