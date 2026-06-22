@@ -130,10 +130,10 @@ int main() {
 
         bool enterState = ButtonEnter.update();
         bool dismissState = ButtonDismiss.update();
-        ModeCommonData::Mode nextMode = currentModePtr->update(RotarySwitchLeft.getValue(),
-                                                               -RotarySwitchRight.getValue(),
-                                                               enterState, 
-                                                               dismissState);
+        currentModePtr->update(RotarySwitchLeft.getValue(),
+                               -RotarySwitchRight.getValue(),
+                               enterState, 
+                               dismissState);
         RotarySwitchLeft.setValue(0);
         RotarySwitchRight.setValue(0);
     }

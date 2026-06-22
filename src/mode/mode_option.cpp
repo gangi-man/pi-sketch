@@ -96,36 +96,36 @@ ModeOption::DisplayElement* DisplayElements[DisplayElementCount] =
 };
 
 
-void ModeOption::drawOptionImage(DisplayElement& imagePosition, bool blinkUpdate, bool blinkState)
+void ModeOption::drawOptionImage(DisplayElement& displayElement, bool blinkUpdate, bool blinkState)
 {
-    if (blinkUpdate && imagePosition.blink) {
+    if (blinkUpdate && displayElement.blink) {
         if (blinkState)
             DrawGraphics<Video::Width, Video::Height>::putPixelData(fgBuffer(),
-                                                                    imagePosition.pixel_data,
-                                                                    imagePosition.x,
-                                                                    imagePosition.y,
+                                                                    displayElement.pixel_data,
+                                                                    displayElement.x,
+                                                                    displayElement.y,
                                                                     true,
-                                                                    imagePosition.inverse);
+                                                                    displayElement.inverse);
         else
             DrawGraphics<Video::Width, Video::Height>::erasePixelData(fgBuffer(),
-                                                                      imagePosition.pixel_data,
-                                                                      imagePosition.x,
-                                                                      imagePosition.y,
+                                                                      displayElement.pixel_data,
+                                                                      displayElement.x,
+                                                                      displayElement.y,
                                                                       0xff);
-        imagePosition.drawn = true;
+        displayElement.drawn = true;
         return;
     }
     
-    if (imagePosition.drawn)
+    if (displayElement.drawn)
         return;
 
     DrawGraphics<Video::Width, Video::Height>::putPixelData(fgBuffer(),
-                                                            imagePosition.pixel_data,
-                                                            imagePosition.x,
-                                                            imagePosition.y,
+                                                            displayElement.pixel_data,
+                                                            displayElement.x,
+                                                            displayElement.y,
                                                             true,
-                                                            imagePosition.inverse);
-    imagePosition.drawn = true;
+                                                            displayElement.inverse);
+    displayElement.drawn = true;
 }
 
 void ModeOption::enterMode()
@@ -195,7 +195,7 @@ uint32_t ModeOption::findNearestDisplayElement()
     return found;
 }
 
-ModeCommonData::Mode ModeOption::updateOverlap(bool enterButton)
+void ModeOption::updateOverlap(bool enterButton)
 {
     uint32_t found = findNearestDisplayElement();
     for (uint32_t i=1; i<DisplayElementCount; i++) {
@@ -210,8 +210,6 @@ ModeCommonData::Mode ModeOption::updateOverlap(bool enterButton)
             e.blink = false;
         }
     }
-    
-    return ModeCommonData::Mode::Option;
 }
 
 void ModeOption::setSpeed(uint8_t speed)
@@ -260,7 +258,7 @@ void ModeOption::updateScreen()
 }
 
 
-ModeCommonData::Mode ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
+void ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
 {
     const int16_t MenuMinX = 100 + 37;
     const int16_t MenuMaxX = 225 + 37;
@@ -279,8 +277,6 @@ ModeCommonData::Mode ModeOption::update(int16_t dx, int16_t dy, bool enter, bool
     if (m_cursorY >= MenuMaxY)
         m_cursorY = MenuMaxY;
 
-    ModeCommonData::Mode nextMode = updateOverlap(enter);
+    updateOverlap(enter);
     updateScreen();
-
-    return nextMode;
 }

@@ -33,7 +33,7 @@ private:
     void updateScreen();
 
     uint32_t findNearestDisplayElement();
-    ModeCommonData::Mode updateOverlap(bool enterButton);
+    void updateOverlap(bool enterButton);
     void setSpeed(uint8_t speed);
     
 public:
@@ -43,6 +43,6 @@ public:
     
     ModeCommonData::Mode mode() override { return ModeCommonData::Mode::Option; }
         
-    ModeCommonData::Mode update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
+    void update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
     void enterMode() override;
 };

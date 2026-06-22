@@ -51,7 +51,7 @@ void ModeGame::expandStage(const ModeGame::Stage& stage)
     m_cursorY = stage.startY;
 }
 
-ModeCommonData::Mode ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
+void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
     const uint8_t myColor = 0xfc;
     static bool done = false;
     if (!done) {
@@ -76,6 +76,4 @@ ModeCommonData::Mode ModeGame::update(int16_t dx, int16_t dy, bool enter, bool d
         fgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
 
     }
-        
-    return ModeCommonData::Mode::Game;
 }

@@ -97,7 +97,7 @@ void ModeSketch::normalizePosition(float fx, float fy, int16_t &ix, int16_t &iy)
         iy = Video::Height - 1;
 }
 
-ModeCommonData::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
+void ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
 {
     float nextCursorX = m_cursorX + dx * speedMultiplier();
     float nextCursorY = m_cursorY + dy * speedMultiplier();
@@ -119,7 +119,5 @@ ModeCommonData::Mode ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool
 
     if (dismiss) {
         ModeController::getInstance()->setNextMode(ModeCommonData::Mode::Option);
-        return ModeCommonData::Mode::Option;
     }
-    return ModeCommonData::Mode::Sketch;
 }
