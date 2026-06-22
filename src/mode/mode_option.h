@@ -18,7 +18,7 @@ public:
         bool blink;
         bool drawn;
 
-        std::function<ModeBase::Mode(void)> callback;
+        std::function<void(void)> callback;
     };
 
     int16_t m_cursorX;
