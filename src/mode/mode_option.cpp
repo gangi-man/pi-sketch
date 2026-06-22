@@ -78,12 +78,20 @@ ModeOption::DisplayElement MenuNo5 = {
     .blink = false,
 };
 
-ModeOption::DisplayElement* DisplayElements[] =
+constexpr uint DisplayElementCount = 9;
+
+ModeOption::DisplayElement* DisplayElements[DisplayElementCount] =
 {
+    &MenuBase,
+    &MenuGame,
+    &MenuDraw,
+    &MenuErase,
+    &MenuNo1,
+    &MenuNo2,
+    &MenuNo3,
     &MenuNo4,
     &MenuNo5
 };
-
 
 
 void ModeOption::drawOptionImage(DisplayElement& imagePosition, bool blinkUpdate, bool blinkState)
@@ -253,18 +261,8 @@ void ModeOption::updateScreen()
         blinkState = !blinkState;
     }
 
-    drawOptionImage(MenuBase, blinkUpdate, blinkState);
-
-    drawOptionImage(MenuNo1, blinkUpdate, blinkState);
-    drawOptionImage(MenuNo2, blinkUpdate, blinkState);
-    drawOptionImage(MenuNo3, blinkUpdate, blinkState);
-    drawOptionImage(MenuNo4, blinkUpdate, blinkState);
-    drawOptionImage(MenuNo5, blinkUpdate, blinkState);
-
-    drawOptionImage(MenuGame, blinkUpdate, blinkState);
-    drawOptionImage(MenuDraw, blinkUpdate, blinkState);
-
-    drawOptionImage(MenuErase, blinkUpdate, blinkState);
+    for (uint i=0; i<DisplayElementCount; i++)
+        drawOptionImage(*DisplayElements[i], blinkUpdate, blinkState);
 }
 
 
