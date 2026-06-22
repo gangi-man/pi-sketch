@@ -16,7 +16,7 @@ class ModeSketch : public ModeBase {
     void line(int16_t x0, int16_t y0, int16_t x1, int16_t y1);
     
 public:
-    ModeCommonData::Mode mode() override { return ModeCommonData::Mode::Sketch; }
+    ModeBase::Mode mode() override { return ModeBase::Mode::Sketch; }
     
     ModeSketch(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
         ModeBase(fgBuffer, bgBuffer),

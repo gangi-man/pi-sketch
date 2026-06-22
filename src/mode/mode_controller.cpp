@@ -20,14 +20,14 @@ ModeController* ModeController::getInstance()
     return &ModeControllerInstance;
 }
 
-ModeBase* ModeController::modeToPointer(ModeCommonData::Mode mode)
+ModeBase* ModeController::modeToPointer(ModeBase::Mode mode)
 {
     switch (mode) {
-    case ModeCommonData::Sketch:
+    case ModeBase::Mode::Sketch:
         return &ModeSketchInstance;
-    case ModeCommonData::Game:
+    case ModeBase::Mode::Game:
         return &ModeGameInstance;
-    case ModeCommonData::Option:
+    case ModeBase::Mode::Option:
     default:
         return &ModeOptionInstance;
     }
@@ -38,20 +38,20 @@ ModeController::ModeController()
     : m_cursorSpeed(3),
       m_shouldEraseFrontBuffer(true),
       m_shouldEraseBackBuffer(true),
-      m_currentMode(ModeCommonData::Mode::Sketch),
-      m_previousMode(ModeCommonData::Mode::Sketch),
-      m_nextMode(ModeCommonData::Mode::Option)
+      m_currentMode(ModeBase::Mode::Sketch),
+      m_previousMode(ModeBase::Mode::Sketch),
+      m_nextMode(ModeBase::Mode::Option)
 {
 }
 
 ModeBase* ModeController::updateMode()
 {
-    if (m_nextMode == ModeCommonData::Mode::None)
+    if (m_nextMode == ModeBase::Mode::None)
         return modeToPointer(m_currentMode);
 
     m_previousMode = m_currentMode;
     m_currentMode = m_nextMode;
-    m_nextMode = ModeCommonData::Mode::None;
+    m_nextMode = ModeBase::Mode::None;
 
     ModeBase* modePtr = modeToPointer(m_currentMode);
     modePtr->enterMode();

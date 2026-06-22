@@ -18,13 +18,13 @@ public:
         bool blink;
         bool drawn;
 
-        std::function<ModeCommonData::Mode(void)> callback;
+        std::function<ModeBase::Mode(void)> callback;
     };
 
     int16_t m_cursorX;
     int16_t m_cursorY;
 
-    ModeCommonData::Mode m_displayMode;
+    ModeBase::Mode m_displayMode;
 
 private:
     int64_t m_blinkTime;
@@ -39,9 +39,9 @@ private:
 public:
     ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
         ModeBase(fgBuffer, bgBuffer),
-        m_displayMode(ModeCommonData::Mode::Sketch) { }
+        m_displayMode(ModeBase::Mode::Sketch) { }
     
-    ModeCommonData::Mode mode() override { return ModeCommonData::Mode::Option; }
+    ModeBase::Mode mode() override { return ModeBase::Mode::Option; }
         
     void update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
     void enterMode() override;

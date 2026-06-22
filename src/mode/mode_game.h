@@ -27,7 +27,7 @@ private:
     void check();
     
 public:
-    ModeCommonData::Mode mode() override { return ModeCommonData::Mode::Game; }
+    ModeBase::Mode mode() override { return ModeBase::Mode::Game; }
 
     ModeGame(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
         ModeBase(fgBuffer, bgBuffer)

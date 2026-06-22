@@ -12,13 +12,13 @@ class ModeController {
     bool m_shouldEraseFrontBuffer;
     bool m_shouldEraseBackBuffer;
 
-    ModeCommonData::Mode m_currentMode;
-    ModeCommonData::Mode m_previousMode;
-    ModeCommonData::Mode m_nextMode;
+    ModeBase::Mode m_currentMode;
+    ModeBase::Mode m_previousMode;
+    ModeBase::Mode m_nextMode;
     
 public:
     static ModeController* getInstance();
-    static ModeBase* modeToPointer(ModeCommonData::Mode mode);
+    static ModeBase* modeToPointer(ModeBase::Mode mode);
 
     ModeController();
 
@@ -38,8 +38,8 @@ public:
     }
 
     ModeBase* updateMode();
-    void setNextMode(ModeCommonData::Mode nextMode) { m_nextMode = nextMode; }
-    ModeCommonData::Mode currentMode() { return m_currentMode; }
-    ModeCommonData::Mode previousMode() { return m_previousMode; }
-    ModeCommonData::Mode nextMode() { return m_nextMode; }
+    void setNextMode(ModeBase::Mode nextMode) { m_nextMode = nextMode; }
+    ModeBase::Mode currentMode() { return m_currentMode; }
+    ModeBase::Mode previousMode() { return m_previousMode; }
+    ModeBase::Mode nextMode() { return m_nextMode; }
 };

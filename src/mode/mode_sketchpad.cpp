@@ -118,6 +118,6 @@ void ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
     }
 
     if (dismiss) {
-        ModeController::getInstance()->setNextMode(ModeCommonData::Mode::Option);
+        ModeController::getInstance()->setNextMode(ModeBase::Mode::Option);
     }
 }

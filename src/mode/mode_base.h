@@ -6,6 +6,13 @@
 #include <stdio.h>
 
 class ModeBase {
+public:
+    enum Mode {
+        None,
+        Sketch,
+        Game,
+        Option
+    };
     
 private:
     FrameBufferType* m_fgBuffer;
@@ -23,7 +30,7 @@ public:
     FrameBufferType* fgBuffer() { return m_fgBuffer; }
     FrameBufferType* bgBuffer() { return m_bgBuffer; }
 
-    virtual ModeCommonData::Mode mode() = 0;
+    virtual ModeBase::Mode mode() = 0;
 
     virtual void enterMode() = 0;
     virtual void update(int16_t dx, int16_t dy, bool enter, bool dismiss) = 0;

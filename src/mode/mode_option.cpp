@@ -140,31 +140,31 @@ void ModeOption::enterMode()
     m_cursorX = Video::Width / 2;
     m_cursorY = Video::Height / 2;
 
-    MenuNo1.callback = [this] { setSpeed(1); return ModeCommonData::Mode::Option; };
-    MenuNo2.callback = [this] { setSpeed(2); return ModeCommonData::Mode::Option; };
-    MenuNo3.callback = [this] { setSpeed(3); return ModeCommonData::Mode::Option; };
-    MenuNo4.callback = [this] { setSpeed(4); return ModeCommonData::Mode::Option; };
-    MenuNo5.callback = [this] { setSpeed(5); return ModeCommonData::Mode::Option; };
+    MenuNo1.callback = [this] { setSpeed(1); return ModeBase::Mode::Option; };
+    MenuNo2.callback = [this] { setSpeed(2); return ModeBase::Mode::Option; };
+    MenuNo3.callback = [this] { setSpeed(3); return ModeBase::Mode::Option; };
+    MenuNo4.callback = [this] { setSpeed(4); return ModeBase::Mode::Option; };
+    MenuNo5.callback = [this] { setSpeed(5); return ModeBase::Mode::Option; };
 
     MenuGame.callback = [] {
         printf("HELLO GAME CALLBACK\r\n");
-        ModeController::getInstance()->setNextMode(ModeCommonData::Mode::Game);
-        return ModeCommonData::Mode::Option;
+        ModeController::getInstance()->setNextMode(ModeBase::Mode::Game);
+        return ModeBase::Mode::Option;
     };
     MenuDraw.callback = [] {
-        ModeController::getInstance()->setNextMode(ModeCommonData::Mode::Sketch);
-        return ModeCommonData::Mode::Sketch;
+        ModeController::getInstance()->setNextMode(ModeBase::Mode::Sketch);
+        return ModeBase::Mode::Sketch;
     };
     MenuErase.callback = [this] {
         ModeController::getInstance()->setShouldEraseFrontBuffer(true);
         ModeController::getInstance()->setShouldEraseBackBuffer(true);
         ModeController::getInstance()->setNextMode(ModeController::getInstance()->previousMode());
         
-        return ModeCommonData::Mode::Option;
+        return ModeBase::Mode::Option;
     };
     MenuBase.callback = [] {
         printf("Basebasebase\r\n");
-        return ModeCommonData::Mode::Option;
+        return ModeBase::Mode::Option;
     };
     setSpeed(ModeController::getInstance()->cursorSpeed());
 }

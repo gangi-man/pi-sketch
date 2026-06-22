@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
 
-
+/*
 struct ModeCommonData {
     enum Mode {
         None,
@@ -10,3 +10,4 @@ struct ModeCommonData {
         Option
     };
 };
+*/
