@@ -84,8 +84,12 @@ void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
         bgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
     }
 
+    static int myx = 0;
+    static int myy = 0;
     if (enter) {
-        Texture::draw(fgBuffer(), game_good, 100, 100, false);
+        Texture::draw(fgBuffer(), game_good, myx % Video::Width, myy%Video::Height, false);
+        myx+=59;
+        myy+=113;
     }
         
 
