@@ -28,18 +28,6 @@
 #define DVI_TIMING dvi_timing_640x480p_60hz
 
 
-#if 0
-#include "mode/mode_option.h"
-#include "mode/mode_sketchpad.h"
-#include "mode/mode_game.h"
-
-FrameBufferType FrameBufferFront;
-FrameBufferType FrameBufferBack;
-
-ModeOption ModeOptionInstance(&FrameBufferFront, &FrameBufferBack);
-ModeSketch ModeSketchInstance(&FrameBufferFront, &FrameBufferBack);
-ModeGame ModeGameInstance(&FrameBufferFront, &FrameBufferBack);
-#endif
 
 #include "mode/mode_common_data.h"
 

@@ -1,6 +1,9 @@
 #include "mode_game.h"
 #include "mode_game_data.h"
 #include "mode_controller.h"
+#include "graphics/texture.h"
+
+#include "mode_game_images.h"
 
 #include <stdio.h>
 
@@ -80,6 +83,11 @@ void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
         
         bgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
     }
+
+    if (enter) {
+        Texture::draw(fgBuffer(), game_good, 100, 100, false);
+    }
+        
 
     if (dismiss)
         ModeController::getInstance()->setNextMode(ModeBase::Mode::Option);
