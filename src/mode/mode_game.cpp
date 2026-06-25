@@ -91,7 +91,6 @@ void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
         myx+=59;
         myy+=113;
     }
-        
 
     if (dismiss)
         ModeController::getInstance()->setNextMode(ModeBase::Mode::Option);

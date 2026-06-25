@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 
-void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t startY, bool transparent, bool inverse)
+void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t startY, bool inverse)
 {
     int point = 0;
     
@@ -22,7 +22,6 @@ void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t 
             }
         }
 #endif
-
         if (header <= 127) {
             uint8_t literalLength = header+1;
             

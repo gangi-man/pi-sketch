@@ -14,7 +14,6 @@ namespace Texture{
               Data &data,
               int16_t startX,
               int16_t startY,
-              bool transparent=true,
               bool inverse=false);
 
     void erase(FrameBufferType* buffer,
