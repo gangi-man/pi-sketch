@@ -1,5 +1,7 @@
 #include "display_element.h"
 
+#include "pico/stdlib.h"
+
 
 DisplayElement::DisplayElement(Texture::Data &texture, FrameBufferType* buffer, int16_t x, int16_t y) :
     m_x(x),
@@ -7,21 +9,65 @@ DisplayElement::DisplayElement(Texture::Data &texture, FrameBufferType* buffer, 
     m_show(true),
     m_inverse(false),
     m_dirty(true),
-    m_blink(false),
+    m_lastBlinkTime(0),
     m_texture(texture),
     m_buffer(buffer)
 {
-    
 }
 
 void DisplayElement::update()
 {
-    if (m_dirty) {
-        if (m_show) {
-            Texture::draw(m_buffer, m_texture, m_x, m_y, m_inverse);
-        } else {
-            Texture::erase(m_buffer, m_texture, m_x, m_y, m_inverse);
+    if (m_lastBlinkTime != 0) {
+        uint64_t diff = time_us_64() - m_lastBlinkTime;
+
+        if ((diff < BlinkIntervalInUs) && m_show) {
+            m_show = false;
+            m_dirty = true;
         }
+        if ((diff >= BlinkIntervalInUs) && !m_show) {
+            m_show = true;
+            m_dirty = true;
+        }
+
+        if (diff > BlinkIntervalInUs*2)
+            m_lastBlinkTime = time_us_64();
+    }
+    
+    if (m_dirty) {
+        if (m_show)
+            Texture::draw(m_buffer, m_texture, m_x, m_y, m_inverse);
+        else
+            Texture::erase(m_buffer, m_texture, m_x, m_y, m_inverse);
         m_dirty = false;
+    }
+}
+
+void DisplayElement::setPosition(int16_t x, int16_t y)
+{
+    if (m_show) {
+        Texture::erase(m_buffer, m_texture, m_x, m_y);
+        Texture::draw(m_buffer, m_texture, x, y, m_inverse);
+        m_dirty = false;
+    }
+    m_x = x;
+    m_y = y;
+}
+
+void DisplayElement::setInverse(bool inverse)
+{
+    m_inverse = inverse;
+    if (m_show)
+        m_dirty = true;
+}
+
+void DisplayElement::setBlink(bool blink)
+{
+    if (blink) {
+        m_lastBlinkTime = time_us_64();
+        m_show = true;
+    } else {
+        m_lastBlinkTime = 0;
+        m_show = true;
+        m_dirty = true;
     }
 }

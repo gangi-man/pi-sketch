@@ -1,5 +1,18 @@
 #include "texture.h"
+
 #include <stdio.h>
+
+
+inline uint8_t inverseColor(uint8_t color)
+{
+    if (color == 0) // transparent
+        return 0;
+    
+    color = ~color;
+    if (color == 0)
+        color = 0x25;
+    return color;
+}
 
 
 void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t startY, bool inverse)
@@ -29,6 +42,8 @@ void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t 
                 int16_t x = point % data.width  + startX;
                 int16_t y = point / data.width + startY;
                 uint8_t color = data.compressedData[index++];
+                if (inverse)
+                    color = inverseColor(color);
 
                 //printf("L %02x\r\n", color);
                 buffer->setPixel(x, y, color);
@@ -37,6 +52,9 @@ void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t 
         } else {
             uint8_t compressedLength = ~header + 2;
             uint8_t color = data.compressedData[index++];
+            if (inverse)
+                color = inverseColor(color);
+
             //printf("C %02x (%d) h%02x\r\n", color, compressedLength, header);
 
             for (uint16_t i=0; i<compressedLength; i++) {
@@ -52,4 +70,7 @@ void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t 
 
 void Texture::erase(FrameBufferType* buffer, Data& data, int16_t startX, int16_t startY, uint8_t clearColor)
 {
+    for (int16_t y=0; y<data.height; y++)
+        for (int16_t x=0; x<data.width; x++)
+            buffer->setPixel(startX+x, startY+y, clearColor);
 }

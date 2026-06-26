@@ -1,10 +1,11 @@
 #include "mode_option.h"
-#include "pico/stdlib.h"
+
 #include "draw_graphics.h"
 #include "mode_controller.h"
+#include "pico/stdlib.h"
+
 #include <cstdint>
 #include <cmath>
-
 #include <stdio.h>
 
 

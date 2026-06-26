@@ -1,17 +1,21 @@
 #pragma once
 #include "texture.h"
+
 #include "frame_buffer.h"
 #include <functional>
+#include <stdint.h>
 
 
 class DisplayElement {
+    static const uint64_t BlinkIntervalInUs = 500 * 1000;
+    
     int16_t m_x;
     int16_t m_y;
 
     bool m_show;
     bool m_inverse;
     bool m_dirty;
-    bool m_blink;
+    uint64_t m_lastBlinkTime;
 
     Texture::Data &m_texture;
     FrameBufferType *m_buffer;
@@ -26,4 +30,3 @@ public:
 
     void update();
 };
-

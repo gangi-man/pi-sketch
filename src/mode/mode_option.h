@@ -1,8 +1,9 @@
 #pragma once
-#include <stdint.h>
-#include <functional>
 #include "mode_base.h"
 #include "pixel_data.h"
+
+#include <functional>
+#include <stdint.h>
 
 
 class ModeOption : public ModeBase {

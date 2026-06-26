@@ -1,10 +1,12 @@
 #include "mode_game.h"
-#include "mode_game_data.h"
-#include "mode_controller.h"
+
 #include "graphics/texture.h"
-
+#include "mode_controller.h"
 #include "mode_game_images.h"
+#include "mode_game_data.h"
+#include "pico/stdlib.h"
 
+#include <math.h>
 #include <stdio.h>
 
 
@@ -92,17 +94,34 @@ void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
         bgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
     }
 
-    static int myx = 0;
-    static int myy = 0;
     if (enter) {
-        /*
-        Texture::draw(fgBuffer(), game_failed, myx % Video::Width, myy%Video::Height, false);
-        myx+=59;
-        myy+=113;
-        */
-        m_displayGood.update();
-        m_displayFailed.update();
+        static bool blinking = false;
+        static bool inverse = false;
+        blinking = !blinking;
+        inverse = !inverse;
+
+        m_displayGood.setInverse(inverse);
+        m_displayFailed.setBlink(blinking);
     }
+    static uint64_t updatetime = 0;
+    static int16_t gx, gy=100;
+    static int16_t fx, fy;
+    static float theta = 0;
+    
+    uint64_t nowtime = time_us_64();
+    if ((nowtime - updatetime) > 16*1000) {
+        gx = (gx + 3) % Video::Width;
+        m_displayGood.setPosition(gx, gy);
+        updatetime = nowtime;
+
+        fx = 120*cos(theta) + 120;
+        fy = 120*sin(theta) + 180;
+        theta += 2*3.1415 / (60*5);
+        m_displayFailed.setPosition(fx, fy);
+    }
+    
+    m_displayGood.update();
+    m_displayFailed.update();
 
     if (dismiss)
         ModeController::getInstance()->setNextMode(ModeBase::Mode::Option);
