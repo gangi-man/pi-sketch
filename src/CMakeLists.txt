@@ -21,6 +21,7 @@ add_executable( ${PROJECT_NAME}
 	rotary_encoder.cpp
 	button.cpp
 	graphics/texture.cpp
+	graphics/display_element.cpp
 	mode/mode_controller.cpp
 	mode/mode_sketchpad.cpp
 	mode/mode_option.cpp

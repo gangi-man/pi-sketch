@@ -59,6 +59,14 @@ void ModeGame::enterMode() {
     fgBuffer()->clear();
 }
 
+ModeGame::ModeGame(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
+    ModeBase(fgBuffer, bgBuffer),
+    m_displayGood(game_good, fgBuffer, 100, 100),
+    m_displayFailed(game_failed, fgBuffer, 100, 150)
+{
+}
+
+
 void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
     const uint8_t myColor = 0xfc;
     static bool done = false;
@@ -87,9 +95,13 @@ void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
     static int myx = 0;
     static int myy = 0;
     if (enter) {
-        Texture::draw(fgBuffer(), game_good, myx % Video::Width, myy%Video::Height, false);
+        /*
+        Texture::draw(fgBuffer(), game_failed, myx % Video::Width, myy%Video::Height, false);
         myx+=59;
         myy+=113;
+        */
+        m_displayGood.update();
+        m_displayFailed.update();
     }
 
     if (dismiss)

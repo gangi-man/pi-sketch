@@ -1,5 +1,6 @@
 #pragma once
 #include "mode_base.h"
+#include "graphics/display_element.h"
 
 
 class ModeGame : public ModeBase {
@@ -21,6 +22,9 @@ private:
     int16_t m_cursorX;
     int16_t m_cursorY;
 
+    DisplayElement m_displayGood;
+    DisplayElement m_displayFailed;
+
     void normalizePosition();
 
     void expandStage(const Stage& stage);
@@ -29,9 +33,7 @@ private:
 public:
     ModeBase::Mode mode() override { return ModeBase::Mode::Game; }
 
-    ModeGame(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
-        ModeBase(fgBuffer, bgBuffer)
-        {}
+    ModeGame(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer);
 
     void update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
     void enterMode() override;
