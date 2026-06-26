@@ -1,8 +1,9 @@
 #include "mode_controller.h"
-#include "frame_buffer.h"
+
+#include "graphics/frame_buffer.h"
+#include "mode_game.h"
 #include "mode_option.h"
 #include "mode_sketchpad.h"
-#include "mode_game.h"
 
 
 FrameBufferType FrameBufferFront;

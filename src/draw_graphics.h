@@ -1,6 +1,6 @@
 #pragma once
 #include <stdint.h>
-#include "frame_buffer.h"
+#include "graphics/frame_buffer.h"
 #include "pixel_data.h"
 
 
