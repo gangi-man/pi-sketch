@@ -4,6 +4,7 @@
 #include "mode_controller.h"
 #include "mode_game_images.h"
 #include "mode_game_data.h"
+#include "mode_game_stage.h"
 #include "pico/stdlib.h"
 
 #include <math.h>
@@ -130,7 +131,10 @@ void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
     m_displayFailed.update();
 
     if (dismiss) {
-        printf("DISMIS");
-        ModeController::getInstance()->setNextMode(ModeBase::Mode::Option);
+        printf("DOGDOG...\r\n");
+        // ModeController::getInstance()->setNextMode(ModeBase::Mode::Option);
+
+        bgBuffer()->clear((0x07 << 2) | 0x03);
+        Texture::draw(bgBuffer(), stage_data_stage2.texture, 0, 0);
     }
 }
