@@ -39,7 +39,7 @@ private:
 
     void normalizePosition();
 
-    void expandStage(const Stage& stage);
+    void expandStage();
     void gameCheck();
     void updatePosition(int16_t dx, int16_t dy);
 

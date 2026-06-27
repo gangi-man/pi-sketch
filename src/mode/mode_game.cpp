@@ -9,7 +9,9 @@
 #include <math.h>
 #include <stdio.h>
 
-ModeGame::Stage* Stages[] = {
+
+constexpr size_t StageCount = 5;
+ModeGame::Stage* Stages[StageCount] = {
     &stage1,
     &stage2,
     &stage3,
@@ -39,21 +41,25 @@ void ModeGame::gameCheck()
         printf("OUCH!\r\n");
         m_displayGood.setShow(false);
         m_displayFailed.setShow(true);
+        m_status = Failed;
     }
 
     if (color == 0xe0) {
         m_displayGood.setShow(true);
         m_displayFailed.setShow(false);
+        m_status = Cleared;
     }
 }
 
-void ModeGame::expandStage(const ModeGame::Stage& stage)
+void ModeGame::expandStage()
 {
+    Stage* stage = Stages[m_stage];
+    
     uint16_t x = 0;
     uint16_t y = 0;
-    for (int i=0; i<stage.dataLength; i++) {
-        uint8_t color = stage.compressedData[2*i];
-        uint8_t length = stage.compressedData[2*i+1];
+    for (int i=0; i<stage->dataLength; i++) {
+        uint8_t color = stage->compressedData[2*i];
+        uint8_t length = stage->compressedData[2*i+1];
 
         for (int j=0; j<length; j++) {
             bgBuffer()->setPixel(x, y, color);
@@ -64,8 +70,13 @@ void ModeGame::expandStage(const ModeGame::Stage& stage)
         }
     }
 
-    m_cursorX = stage.startX;
-    m_cursorY = stage.startY;
+    m_cursorX = stage->startX;
+    m_cursorY = stage->startY;
+
+    m_displayGood.setShow(false);
+    m_displayFailed.setShow(false);
+
+    bgBuffer()->setPixel(m_cursorX, m_cursorY, MyPositionColor);
 }
 
 void ModeGame::enterMode() {
@@ -90,41 +101,36 @@ void ModeGame::updatePosition(int16_t dx, int16_t dy)
     normalizePosition();
 
     if ((dx != 0) || (dy != 0)) {
-        bgBuffer()->setPixel(m_cursorX, m_cursorY, MyPositionColor);
         gameCheck();
+        bgBuffer()->setPixel(m_cursorX, m_cursorY, MyPositionColor);
     }
 }
 
 
 void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
     if (m_status == None) {
-        expandStage(*Stages[m_stage]);
-        bgBuffer()->setPixel(m_cursorX, m_cursorY, MyPositionColor);
+        m_stage = 0;
+        expandStage();
         m_status = Playing;
     }
 
-    updatePosition(dx, dy);
-
+    if (m_status==Playing)
+        updatePosition(dx, dy);
 
     if (enter) {
-        static bool good = false;
-        good = !good;
-
-        m_displayGood.setShow(good);
-        m_displayFailed.setShow(!good);
-        
-        if (good) {
-            m_displayFailed.update();
-            m_displayGood.update();
-        } else {
-            m_displayFailed.update();
-            m_displayGood.update();
+        if (m_status == Cleared)
+            m_stage = (m_stage + 1) % StageCount;
+        if (m_status == Cleared || m_status == Failed) {
+            expandStage();
+            m_status = Playing;
         }
     }
 
     m_displayGood.update();
     m_displayFailed.update();
 
-    if (dismiss)
+    if (dismiss) {
+        printf("DISMIS");
         ModeController::getInstance()->setNextMode(ModeBase::Mode::Option);
+    }
 }
