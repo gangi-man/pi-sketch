@@ -87,8 +87,8 @@ ModeGame::ModeGame(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
     ModeBase(fgBuffer, bgBuffer),
     m_stage(0),
     m_status(None),
-    m_displayGood(game_good, fgBuffer, 95, 80),
-    m_displayFailed(game_failed, fgBuffer, 95, 120)
+    m_displayGood(texture_game_good, fgBuffer, 95, 80),
+    m_displayFailed(texture_game_failed, fgBuffer, 95, 120)
 {
     m_displayGood.setShow(false);
     m_displayFailed.setShow(false);

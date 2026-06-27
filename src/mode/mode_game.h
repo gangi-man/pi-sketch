@@ -18,6 +18,14 @@ public:
         uint8_t* compressedData;
     };
 
+    struct StageX {
+        uint16_t startX;
+        uint16_t startY;
+        uint16_t goalX;
+        uint16_t goalY;
+        Texture::Data texture;
+    };
+
     enum Status {
         None,
         Playing,
