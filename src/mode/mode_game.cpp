@@ -9,6 +9,14 @@
 #include <math.h>
 #include <stdio.h>
 
+ModeGame::Stage* Stages[] = {
+    &stage1,
+    &stage2,
+    &stage3,
+    &stage4,
+    &stage5
+};
+
 
 void ModeGame::normalizePosition()
 {
@@ -23,16 +31,19 @@ void ModeGame::normalizePosition()
         m_cursorY = Video::Height-1;
 }
 
-void ModeGame::check()
+void ModeGame::gameCheck()
 {
     uint8_t color = bgBuffer()->getPixel(m_cursorX, m_cursorY);
 
     if (color == 0x01c) {
         printf("OUCH!\r\n");
+        m_displayGood.setShow(false);
+        m_displayFailed.setShow(true);
     }
 
     if (color == 0xe0) {
-        printf("GOAL!!!!!!!!!!!!!!!!!!!!\r\n");
+        m_displayGood.setShow(true);
+        m_displayFailed.setShow(false);
     }
 }
 
@@ -63,63 +74,54 @@ void ModeGame::enterMode() {
 
 ModeGame::ModeGame(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
     ModeBase(fgBuffer, bgBuffer),
-    m_displayGood(game_good, fgBuffer, 100, 100),
-    m_displayFailed(game_failed, fgBuffer, 100, 150)
+    m_stage(0),
+    m_status(None),
+    m_displayGood(game_good, fgBuffer, 95, 80),
+    m_displayFailed(game_failed, fgBuffer, 95, 120)
 {
+    m_displayGood.setShow(false);
+    m_displayFailed.setShow(false);
 }
 
-
-void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
-    const uint8_t myColor = 0xfc;
-    static bool done = false;
-    if (!done) {
-        printf("EXPAND!!!!!\r\n");
-        expandStage(stage1);
-        expandStage(stage2);
-        expandStage(stage3);
-        expandStage(stage4);
-        expandStage(stage5);        
-        
-        done = true;
-        bgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
-    }
-
+void ModeGame::updatePosition(int16_t dx, int16_t dy)
+{
     m_cursorX += dx;
     m_cursorY += dy;
     normalizePosition();
 
     if ((dx != 0) || (dy != 0)) {
-        check();
-        
-        bgBuffer()->setPixel(m_cursorX, m_cursorY, myColor);
+        bgBuffer()->setPixel(m_cursorX, m_cursorY, MyPositionColor);
+        gameCheck();
     }
+}
+
+
+void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
+    if (m_status == None) {
+        expandStage(*Stages[m_stage]);
+        bgBuffer()->setPixel(m_cursorX, m_cursorY, MyPositionColor);
+        m_status = Playing;
+    }
+
+    updatePosition(dx, dy);
+
 
     if (enter) {
-        static bool blinking = false;
-        static bool inverse = false;
-        blinking = !blinking;
-        inverse = !inverse;
+        static bool good = false;
+        good = !good;
 
-        m_displayGood.setInverse(inverse);
-        m_displayFailed.setBlink(blinking);
+        m_displayGood.setShow(good);
+        m_displayFailed.setShow(!good);
+        
+        if (good) {
+            m_displayFailed.update();
+            m_displayGood.update();
+        } else {
+            m_displayFailed.update();
+            m_displayGood.update();
+        }
     }
-    static uint64_t updatetime = 0;
-    static int16_t gx, gy=100;
-    static int16_t fx, fy;
-    static float theta = 0;
-    
-    uint64_t nowtime = time_us_64();
-    if ((nowtime - updatetime) > 16*1000) {
-        gx = (gx + 3) % Video::Width;
-        m_displayGood.setPosition(gx, gy);
-        updatetime = nowtime;
 
-        fx = 120*cos(theta) + 120;
-        fy = 120*sin(theta) + 180;
-        theta += 2*3.1415 / (60*5);
-        m_displayFailed.setPosition(fx, fy);
-    }
-    
     m_displayGood.update();
     m_displayFailed.update();
 

@@ -25,6 +25,7 @@ public:
     DisplayElement(Texture::Data &texture, FrameBufferType* buffer, int16_t x, int16_t y);
 
     void setPosition(int16_t x, int16_t y);
+    void setShow(bool show);
     void setInverse(bool inverse);
     void setBlink(bool blink);
 

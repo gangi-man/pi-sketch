@@ -53,6 +53,12 @@ void DisplayElement::setPosition(int16_t x, int16_t y)
     m_y = y;
 }
 
+void DisplayElement::setShow(bool show)
+{
+    m_show = show;
+    m_dirty = true;
+}
+
 void DisplayElement::setInverse(bool inverse)
 {
     m_inverse = inverse;

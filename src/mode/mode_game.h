@@ -18,9 +18,21 @@ public:
         uint8_t* compressedData;
     };
 
+    enum Status {
+        None,
+        Playing,
+        Failed,
+        Cleared
+    };
+
 private:
+    static const uint8_t MyPositionColor = 0xfc;
+
     int16_t m_cursorX;
     int16_t m_cursorY;
+
+    Status m_status;
+    int16_t m_stage;
 
     DisplayElement m_displayGood;
     DisplayElement m_displayFailed;
@@ -28,8 +40,9 @@ private:
     void normalizePosition();
 
     void expandStage(const Stage& stage);
-    void check();
-    
+    void gameCheck();
+    void updatePosition(int16_t dx, int16_t dy);
+
 public:
     ModeBase::Mode mode() override { return ModeBase::Mode::Game; }
 

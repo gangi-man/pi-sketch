@@ -71,6 +71,8 @@ void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t 
 void Texture::erase(FrameBufferType* buffer, Data& data, int16_t startX, int16_t startY, uint8_t clearColor)
 {
     for (int16_t y=0; y<data.height; y++)
-        for (int16_t x=0; x<data.width; x++)
-            buffer->setPixel(startX+x, startY+y, clearColor);
+        for (int16_t x=0; x<data.width; x++) {
+            if (buffer->getPixel(startX+x, startY+y) != 0)
+                buffer->setPixel(startX+x, startY+y, clearColor);
+        }
 }
