@@ -5,7 +5,6 @@
 #include "mode_game_images.h"
 #include "mode_game_stage.h"
 #include "pico/stdlib.h"
-
 #include <math.h>
 #include <stdio.h>
 

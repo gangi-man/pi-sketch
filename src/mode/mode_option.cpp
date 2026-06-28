@@ -2,14 +2,17 @@
 
 #include "draw_graphics.h"
 #include "mode_controller.h"
-#include "pico/stdlib.h"
 
+#include "graphics/texture.h"
+#include "mode_option_images2.h"
+
+#include "pico/stdlib.h"
 #include <cstdint>
 #include <cmath>
 #include <stdio.h>
 
 
-ModeOption::DisplayElement MenuBase = {
+ModeOption::DisplayElementX MenuBase = {
     .pixel_data = &PixelData_menu,
     .x = 37,
     .y = 70,
@@ -17,7 +20,7 @@ ModeOption::DisplayElement MenuBase = {
     .blink = false,
 };
 
-ModeOption::DisplayElement MenuGame = {
+ModeOption::DisplayElementX MenuGame = {
     .pixel_data = &PixelData_menu_game,
     .x = 126,
     .y = 107,
@@ -25,7 +28,7 @@ ModeOption::DisplayElement MenuGame = {
     .blink = false,
 };
 
-ModeOption::DisplayElement MenuDraw = {
+ModeOption::DisplayElementX MenuDraw = {
     .pixel_data = &PixelData_menu_draw,
     .x = 200,
     .y = 107,
@@ -33,7 +36,7 @@ ModeOption::DisplayElement MenuDraw = {
     .blink = false,
 };
 
-ModeOption::DisplayElement MenuErase = {
+ModeOption::DisplayElementX MenuErase = {
     .pixel_data = &PixelData_menu_erase,
     .x = 47,
     .y = 140,
@@ -41,7 +44,7 @@ ModeOption::DisplayElement MenuErase = {
     .blink = false,
 };
 
-ModeOption::DisplayElement MenuNo1 = {
+ModeOption::DisplayElementX MenuNo1 = {
     .pixel_data = &PixelData_menu_1,
     .x = 136,
     .y = 74,
@@ -49,7 +52,7 @@ ModeOption::DisplayElement MenuNo1 = {
     .blink = false,
 };
 
-ModeOption::DisplayElement MenuNo2 = {
+ModeOption::DisplayElementX MenuNo2 = {
     .pixel_data = &PixelData_menu_2,
     .x = 162,
     .y = 74,
@@ -57,7 +60,7 @@ ModeOption::DisplayElement MenuNo2 = {
     .blink = false,
 };
 
-ModeOption::DisplayElement MenuNo3 = {
+ModeOption::DisplayElementX MenuNo3 = {
     .pixel_data = &PixelData_menu_3,
     .x = 188,
     .y = 74,
@@ -65,7 +68,7 @@ ModeOption::DisplayElement MenuNo3 = {
     .blink = false,
 };
 
-ModeOption::DisplayElement MenuNo4 = {
+ModeOption::DisplayElementX MenuNo4 = {
     .pixel_data = &PixelData_menu_4,
     .x = 214,
     .y = 74,
@@ -73,7 +76,7 @@ ModeOption::DisplayElement MenuNo4 = {
     .blink = false,
 };
 
-ModeOption::DisplayElement MenuNo5 = {
+ModeOption::DisplayElementX MenuNo5 = {
     .pixel_data = &PixelData_menu_5,
     .x = 240,
     .y = 74,
@@ -81,9 +84,9 @@ ModeOption::DisplayElement MenuNo5 = {
     .blink = false,
 };
 
-constexpr uint32_t DisplayElementCount = 9;
+constexpr uint32_t DisplayElementXCount = 9;
 
-ModeOption::DisplayElement* DisplayElements[DisplayElementCount] =
+ModeOption::DisplayElementX* DisplayElementXs[DisplayElementXCount] =
 {
     &MenuBase,
     &MenuGame,
@@ -97,7 +100,7 @@ ModeOption::DisplayElement* DisplayElements[DisplayElementCount] =
 };
 
 
-void ModeOption::drawOptionImage(DisplayElement& displayElement, bool blinkUpdate, bool blinkState)
+void ModeOption::drawOptionImage(DisplayElementX& displayElement, bool blinkUpdate, bool blinkState)
 {
     if (blinkUpdate && displayElement.blink) {
         if (blinkState)
@@ -133,8 +136,8 @@ void ModeOption::enterMode()
 {
     fgBuffer()->clear(0x00);
 
-    for(uint32_t i=0; i<DisplayElementCount; i++)
-        DisplayElements[i]->drawn = false;
+    for(uint32_t i=0; i<DisplayElementXCount; i++)
+        DisplayElementXs[i]->drawn = false;
 
     m_blinkTime = time_us_64();
 
@@ -163,13 +166,13 @@ void ModeOption::enterMode()
     setSpeed(ModeController::getInstance()->cursorSpeed());
 }
 
-uint32_t ModeOption::findNearestDisplayElement()
+uint32_t ModeOption::findNearestDisplayElementX()
 {
     uint32_t found = 0;
     uint32_t distance = UINT32_MAX;
-    for (uint32_t i=1; i<DisplayElementCount; i++)
+    for (uint32_t i=1; i<DisplayElementXCount; i++)
     {
-        DisplayElement &e = *DisplayElements[i];
+        DisplayElementX &e = *DisplayElementXs[i];
 
         int32_t w = e.pixel_data->width;
         int32_t h = e.pixel_data->height;
@@ -191,9 +194,9 @@ uint32_t ModeOption::findNearestDisplayElement()
 
 void ModeOption::updateOverlap(bool enterButton)
 {
-    uint32_t found = findNearestDisplayElement();
-    for (uint32_t i=1; i<DisplayElementCount; i++) {
-        DisplayElement& e = *DisplayElements[i];
+    uint32_t found = findNearestDisplayElementX();
+    for (uint32_t i=1; i<DisplayElementXCount; i++) {
+        DisplayElementX& e = *DisplayElementXs[i];
         if (i==found) {
             e.blink = true;
             if (enterButton)
@@ -211,9 +214,9 @@ void ModeOption::setSpeed(uint8_t speed)
     const uint MenuNo1Index = 4;
     
     ModeController::getInstance()->setCursorSpeed(speed);
-    for (uint i=MenuNo1Index; i<DisplayElementCount; i++) {
-        DisplayElements[i]->drawn = false;
-        DisplayElements[i]->inverse = false;
+    for (uint i=MenuNo1Index; i<DisplayElementXCount; i++) {
+        DisplayElementXs[i]->drawn = false;
+        DisplayElementXs[i]->inverse = false;
     }
     
     switch (speed) {
@@ -247,8 +250,8 @@ void ModeOption::updateScreen()
         blinkState = !blinkState;
     }
 
-    for (uint i=0; i<DisplayElementCount; i++)
-        drawOptionImage(*DisplayElements[i], blinkUpdate, blinkState);
+    for (uint i=0; i<DisplayElementXCount; i++)
+        drawOptionImage(*DisplayElementXs[i], blinkUpdate, blinkState);
 }
 
 

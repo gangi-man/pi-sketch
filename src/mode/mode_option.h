@@ -1,7 +1,6 @@
 #pragma once
 #include "mode_base.h"
 #include "pixel_data.h"
-
 #include <functional>
 #include <stdint.h>
 
@@ -10,7 +9,7 @@ class ModeOption : public ModeBase {
 public:
     static const uint64_t BlinkIntervalUS = 500*1000;
     
-    struct DisplayElement {
+    struct DisplayElementX {
         const PixelData* pixel_data;
         int16_t x;
         int16_t y;
@@ -30,10 +29,10 @@ public:
 private:
     int64_t m_blinkTime;
     
-    void drawOptionImage(DisplayElement& imagePosition, bool blinkUpdate, bool blinkState);
+    void drawOptionImage(DisplayElementX& imagePosition, bool blinkUpdate, bool blinkState);
     void updateScreen();
 
-    uint32_t findNearestDisplayElement();
+    uint32_t findNearestDisplayElementX();
     void updateOverlap(bool enterButton);
     void setSpeed(uint8_t speed);
     
