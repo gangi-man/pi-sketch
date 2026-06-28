@@ -20,6 +20,14 @@ ModeGame::Stage* Stages[StageCount] = {
     &stage5
 };
 
+ModeGame::StageX* StageXes[StageCount] = {
+    &stage_data_stage1,
+    &stage_data_stage2,
+    &stage_data_stage3,
+    &stage_data_stage4,
+    &stage_data_stage5,
+};
+
 
 void ModeGame::normalizePosition()
 {
@@ -52,7 +60,8 @@ void ModeGame::gameCheck()
     }
 }
 
-void ModeGame::expandStage()
+/*
+void ModeGame::expandStage0()
 {
     Stage* stage = Stages[m_stage];
     
@@ -71,6 +80,23 @@ void ModeGame::expandStage()
         }
     }
 
+    m_cursorX = stage->startX;
+    m_cursorY = stage->startY;
+
+    m_displayGood.setShow(false);
+    m_displayFailed.setShow(false);
+
+    bgBuffer()->setPixel(m_cursorX, m_cursorY, MyPositionColor);
+}
+*/
+
+void ModeGame::expandStage()
+{
+    StageX* stage = StageXes[m_stage];
+
+    bgBuffer()->clear(0x00);
+    Texture::draw(bgBuffer(), stage->texture, 0, 0);
+    
     m_cursorX = stage->startX;
     m_cursorY = stage->startY;
 
@@ -132,9 +158,11 @@ void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
 
     if (dismiss) {
         printf("DOGDOG...\r\n");
-        // ModeController::getInstance()->setNextMode(ModeBase::Mode::Option);
+        ModeController::getInstance()->setNextMode(ModeBase::Mode::Option);
 
+        /*
         bgBuffer()->clear((0x07 << 2) | 0x03);
         Texture::draw(bgBuffer(), stage_data_stage2.texture, 0, 0);
+        */
     }
 }
