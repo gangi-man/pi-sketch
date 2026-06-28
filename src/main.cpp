@@ -109,11 +109,9 @@ int main() {
 
         bool enterState = ButtonEnter.update();
         bool dismissState = ButtonDismiss.update();
-        currentModePtr->update(RotarySwitchLeft.getValue(),
-                               -RotarySwitchRight.getValue(),
+        currentModePtr->update(RotarySwitchLeft.takeValue(),
+                               -RotarySwitchRight.takeValue(),
                                enterState, 
                                dismissState);
-        RotarySwitchLeft.setValue(0);
-        RotarySwitchRight.setValue(0);
     }
 }

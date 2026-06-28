@@ -24,9 +24,7 @@ public:
         m_id(id), m_portA(portA), m_portB(portB) { }
 
     void initialize();
-
-    void setValue(int16_t value) { m_value = value; }
-    int16_t getValue() { return m_value; }
+    int16_t takeValue();
 
     inline uint8_t portA() { return m_portA; }
     inline uint8_t portB() { return m_portB; }
