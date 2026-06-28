@@ -12,14 +12,14 @@
 
 DisplayElement DisplayElementList[] = {
     DisplayElement(texture_menu_base, 37, 70),
-    DisplayElement(texture_menu_game, 126, 107),
-    DisplayElement(texture_menu_draw, 200, 107),
-    DisplayElement(texture_menu_erase, 47, 140),
-    DisplayElement(texture_menu_no_1, 136, 74),
-    DisplayElement(texture_menu_no_2, 162, 74),    
-    DisplayElement(texture_menu_no_3, 188, 74),    
-    DisplayElement(texture_menu_no_4, 214, 74),    
-    DisplayElement(texture_menu_no_5, 240, 74),    
+    DisplayElement(texture_menu_game, 126, 107, 0xff),
+    DisplayElement(texture_menu_draw, 200, 107, 0xff),
+    DisplayElement(texture_menu_erase, 47, 140, 0xff),
+    DisplayElement(texture_menu_no_1, 136, 74, 0xff),
+    DisplayElement(texture_menu_no_2, 162, 74, 0xff),
+    DisplayElement(texture_menu_no_3, 188, 74, 0xff),
+    DisplayElement(texture_menu_no_4, 214, 74, 0xff),
+    DisplayElement(texture_menu_no_5, 240, 74, 0xff),
 };
 
 const int DisplayElementListSize = sizeof(DisplayElementList)/sizeof(DisplayElement);

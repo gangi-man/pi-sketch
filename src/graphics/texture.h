@@ -14,11 +14,12 @@ namespace Texture{
               Data &data,
               int16_t startX,
               int16_t startY,
-              bool inverse=false);
+              bool inverse=false,
+              uint8_t backgroundColor=0x00);
 
     void erase(FrameBufferType* buffer,
                Data& data,
                int16_t startX,
                int16_t startY,
-               uint8_t clearColor=0x00);
+               uint8_t backgroundColor=0x00);
 };

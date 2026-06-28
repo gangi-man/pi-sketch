@@ -14,7 +14,6 @@ public:
     ModeBase::Mode m_displayMode;
 
 private:
-    // int64_t m_blinkTime;
     void updateScreen();
 
     void updateOverlap(bool enterButton);

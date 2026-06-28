@@ -15,6 +15,7 @@ class DisplayElement {
     bool m_show;
     bool m_inverse;
     bool m_dirty;
+    uint8_t m_backgroundColor;
     uint64_t m_lastBlinkTime;
 
     Texture::Data &m_texture;
@@ -22,7 +23,7 @@ class DisplayElement {
     
     std::function<void(void)> m_callback;
 public:
-    DisplayElement(Texture::Data &texture, int16_t x, int16_t y);
+    DisplayElement(Texture::Data &texture, int16_t x, int16_t y, uint8_t background=0x00);
 
     void setBuffer(FrameBufferType* buffer) { m_buffer = buffer; }
     void setCallback(std::function<void(void)> callbak) { m_callback = callbak; }

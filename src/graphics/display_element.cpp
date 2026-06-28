@@ -1,16 +1,16 @@
 #include "display_element.h"
 
 #include "pico/stdlib.h"
-
 #include <stdio.h>
 
 
-DisplayElement::DisplayElement(Texture::Data &texture, int16_t x, int16_t y) :
+DisplayElement::DisplayElement(Texture::Data &texture, int16_t x, int16_t y, uint8_t background) :
     m_x(x),
     m_y(y),
     m_show(true),
     m_inverse(false),
     m_dirty(true),
+    m_backgroundColor(background),
     m_lastBlinkTime(0),
     m_texture(texture)
 {
@@ -36,9 +36,9 @@ void DisplayElement::update()
     
     if (m_dirty) {
         if (m_show)
-            Texture::draw(m_buffer, m_texture, m_x, m_y, m_inverse);
+            Texture::draw(m_buffer, m_texture, m_x, m_y, m_inverse, m_backgroundColor);
         else
-            Texture::erase(m_buffer, m_texture, m_x, m_y, m_inverse);
+            Texture::erase(m_buffer, m_texture, m_x, m_y, m_backgroundColor);
         m_dirty = false;
     }
 }
@@ -47,7 +47,7 @@ void DisplayElement::setPosition(int16_t x, int16_t y)
 {
     if (m_show) {
         Texture::erase(m_buffer, m_texture, m_x, m_y);
-        Texture::draw(m_buffer, m_texture, x, y, m_inverse);
+        Texture::draw(m_buffer, m_texture, x, y, m_inverse, m_backgroundColor);
         m_dirty = false;
     }
     m_x = x;
@@ -103,11 +103,6 @@ int32_t DisplayElement::distance(int16_t x, int16_t y)
 
 void DisplayElement::invokeCallback()
 {
-    if (m_callback)
-        printf("YES CALLBACK\r\n");
-    else
-        printf("NO CALLBACK\r\n");
-    
     if (m_callback)
         m_callback();
 }
