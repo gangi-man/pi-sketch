@@ -2,6 +2,8 @@
 
 #include "pico/stdlib.h"
 
+#include <stdio.h>
+
 
 DisplayElement::DisplayElement(Texture::Data &texture, int16_t x, int16_t y) :
     m_x(x),
@@ -97,4 +99,15 @@ int32_t DisplayElement::distance(int16_t x, int16_t y)
     int16_t cx = m_x + m_texture.width / 2;
     int16_t cy = m_y + m_texture.height /2;
     return (x-cx)*(x-cx) + (y-cy)*(y-cy);
+}
+
+void DisplayElement::invokeCallback()
+{
+    if (m_callback)
+        printf("YES CALLBACK\r\n");
+    else
+        printf("NO CALLBACK\r\n");
+    
+    if (m_callback)
+        m_callback();
 }

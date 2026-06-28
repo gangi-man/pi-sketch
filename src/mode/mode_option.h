@@ -29,19 +29,12 @@ public:
 private:
     int64_t m_blinkTime;
     
-    void drawOptionImage(DisplayElementX& imagePosition, bool blinkUpdate, bool blinkState);
     void updateScreen();
 
-    uint32_t findNearestDisplayElementX();
     void updateOverlap(bool enterButton);
     void setSpeed(uint8_t speed);
     
 public:
-    /*
-    ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
-        ModeBase(fgBuffer, bgBuffer),
-        m_displayMode(ModeBase::Mode::Sketch) { }
-    */
     ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer);
     
     ModeBase::Mode mode() override { return ModeBase::Mode::Option; }
