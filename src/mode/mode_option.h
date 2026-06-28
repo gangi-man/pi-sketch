@@ -1,6 +1,5 @@
 #pragma once
 #include "mode_base.h"
-//#include "pixel_data.h"
 #include <functional>
 #include <stdint.h>
 

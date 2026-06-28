@@ -23,8 +23,6 @@
 #define DVI_TIMING dvi_timing_640x480p_60hz
 
 
-//#include "mode/mode_common_data.h"
-
 Button ButtonDismiss(20);
 Button ButtonEnter(26);
 RotaryEncoder RotarySwitchLeft(0, 21, 22);
@@ -71,7 +69,6 @@ void initialize_dvi()
 
     multicore_launch_core1(core1_main);
 }
-
 
 void initialize_switches()
 {
