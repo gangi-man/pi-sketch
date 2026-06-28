@@ -5,6 +5,7 @@
 
 class ModeGame : public ModeBase {
 public:
+    /*
     struct Stage {
         uint16_t width;
         uint16_t height;
@@ -17,8 +18,9 @@ public:
         uint16_t dataLength;
         uint8_t* compressedData;
     };
+    */
 
-    struct StageX {
+    struct Stage {
         uint16_t startX;
         uint16_t startY;
         uint16_t goalX;

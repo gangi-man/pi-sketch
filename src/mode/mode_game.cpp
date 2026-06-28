@@ -3,7 +3,6 @@
 #include "graphics/texture.h"
 #include "mode_controller.h"
 #include "mode_game_images.h"
-#include "mode_game_data.h"
 #include "mode_game_stage.h"
 #include "pico/stdlib.h"
 
@@ -11,21 +10,14 @@
 #include <stdio.h>
 
 
-constexpr size_t StageCount = 5;
+const int StageCount = 6;
 ModeGame::Stage* Stages[StageCount] = {
-    &stage1,
-    &stage2,
-    &stage3,
-    &stage4,
-    &stage5
-};
-
-ModeGame::StageX* StageXes[StageCount] = {
     &stage_data_stage1,
     &stage_data_stage2,
     &stage_data_stage3,
     &stage_data_stage4,
     &stage_data_stage5,
+    &stage_data_stage6,
 };
 
 
@@ -60,39 +52,9 @@ void ModeGame::gameCheck()
     }
 }
 
-/*
-void ModeGame::expandStage0()
-{
-    Stage* stage = Stages[m_stage];
-    
-    uint16_t x = 0;
-    uint16_t y = 0;
-    for (int i=0; i<stage->dataLength; i++) {
-        uint8_t color = stage->compressedData[2*i];
-        uint8_t length = stage->compressedData[2*i+1];
-
-        for (int j=0; j<length; j++) {
-            bgBuffer()->setPixel(x, y, color);
-            if (++x>=Video::Width) {
-                x=0;
-                y++;
-            }
-        }
-    }
-
-    m_cursorX = stage->startX;
-    m_cursorY = stage->startY;
-
-    m_displayGood.setShow(false);
-    m_displayFailed.setShow(false);
-
-    bgBuffer()->setPixel(m_cursorX, m_cursorY, MyPositionColor);
-}
-*/
-
 void ModeGame::expandStage()
 {
-    StageX* stage = StageXes[m_stage];
+    Stage* stage = Stages[m_stage];
 
     bgBuffer()->clear(0x00);
     Texture::draw(bgBuffer(), stage->texture, 0, 0);
@@ -157,12 +119,6 @@ void ModeGame::update(int16_t dx, int16_t dy, bool enter, bool dismiss) {
     m_displayFailed.update();
 
     if (dismiss) {
-        printf("DOGDOG...\r\n");
         ModeController::getInstance()->setNextMode(ModeBase::Mode::Option);
-
-        /*
-        bgBuffer()->clear((0x07 << 2) | 0x03);
-        Texture::draw(bgBuffer(), stage_data_stage2.texture, 0, 0);
-        */
     }
 }
