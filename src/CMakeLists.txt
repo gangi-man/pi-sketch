@@ -18,14 +18,15 @@ include_directories(
 
 add_executable( ${PROJECT_NAME}
 	main.cpp
-	devices/rotary_encoder.cpp
 	devices/button.cpp
+	devices/rotary_encoder.cpp
+	graphics/draw.cpp
 	graphics/texture.cpp
 	graphics/display_element.cpp
 	mode/mode_controller.cpp
-	mode/mode_sketchpad.cpp
-	mode/mode_option.cpp
 	mode/mode_game.cpp
+	mode/mode_option.cpp
+	mode/mode_sketchpad.cpp
 	)
 
 target_include_directories( ${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

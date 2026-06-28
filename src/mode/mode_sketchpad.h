@@ -13,8 +13,6 @@ class ModeSketch : public ModeBase {
     uint8_t m_drawColor;
     uint8_t m_backgroundColor;
 
-    void line(int16_t x0, int16_t y0, int16_t x1, int16_t y1);
-    
 public:
     ModeBase::Mode mode() override { return ModeBase::Mode::Sketch; }
     
