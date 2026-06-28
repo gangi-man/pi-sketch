@@ -1,11 +1,9 @@
 #include "mode_option.h"
 
 #include "mode_controller.h"
-
 #include "graphics/texture.h"
 #include "graphics/display_element.h"
-#include "mode_option_images2.h"
-
+#include "mode_option_images.h"
 #include "pico/stdlib.h"
 #include <cstdint>
 #include <cmath>
