@@ -18,12 +18,12 @@ class DisplayElement {
     uint8_t m_backgroundColor;
     uint64_t m_lastBlinkTime;
 
-    Texture::Data &m_texture;
+    const Texture::Data &m_texture;
     FrameBufferType *m_buffer;
     
     std::function<void(void)> m_callback;
 public:
-    DisplayElement(Texture::Data &texture, int16_t x, int16_t y, uint8_t background=0x00);
+    DisplayElement(const Texture::Data &texture, int16_t x, int16_t y, uint8_t background=0x00);
 
     void setBuffer(FrameBufferType* buffer) { m_buffer = buffer; }
     void setCallback(std::function<void(void)> callbak) { m_callback = callbak; }

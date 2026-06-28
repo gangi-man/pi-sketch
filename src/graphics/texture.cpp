@@ -15,7 +15,7 @@ inline uint8_t inverseColor(uint8_t color)
 }
 
 
-void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t startY, bool inverse, uint8_t backgroundColor)
+void Texture::draw(FrameBufferType* buffer, const Data& data, int16_t startX, int16_t startY, bool inverse, uint8_t backgroundColor)
 {
     int point = 0;
     
@@ -61,7 +61,7 @@ void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t 
     }
 }
 
-void Texture::erase(FrameBufferType* buffer, Data& data, int16_t startX, int16_t startY, uint8_t backgroundColor)
+void Texture::erase(FrameBufferType* buffer, const Data& data, int16_t startX, int16_t startY, uint8_t backgroundColor)
 {
     for (int16_t y=0; y<data.height; y++)
         for (int16_t x=0; x<data.width; x++) {

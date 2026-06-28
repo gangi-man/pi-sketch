@@ -4,7 +4,7 @@
 #include <stdio.h>
 
 
-DisplayElement::DisplayElement(Texture::Data &texture, int16_t x, int16_t y, uint8_t background) :
+DisplayElement::DisplayElement(const Texture::Data &texture, int16_t x, int16_t y, uint8_t background) :
     m_x(x),
     m_y(y),
     m_show(true),
