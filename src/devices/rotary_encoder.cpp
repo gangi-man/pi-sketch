@@ -1,5 +1,7 @@
 #include "rotary_encoder.h"
+
 #include "hardware/gpio.h"
+#include "hardware/sync.h"
 #include <stdio.h>
 
 
@@ -47,4 +49,14 @@ void RotaryEncoder::initialize()
     gpio_set_dir(m_portB, GPIO_IN);
 
     register_interrupt(m_id, this);
+}
+
+int16_t RotaryEncoder::takeValue()
+{
+    uint32_t flags = save_and_disable_interrupts();
+    int16_t value = m_value;
+    m_value = 0;
+    restore_interrupts(flags);
+
+    return value;
 }
