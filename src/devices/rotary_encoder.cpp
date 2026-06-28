@@ -5,7 +5,7 @@
 #include <stdio.h>
 
 
-RotaryEncoder* RotaryEncoder::RotaryEncoderList[RotaryEncoder::RotaryEncoderCount];
+RotaryEncoder* RotaryEncoder::RotaryEncoderList[RotaryEncoder::RotaryEncoderCount] = {};
 
 
 void RotaryEncoder::register_interrupt(uint8_t encoderNumber, RotaryEncoder* encoder)
@@ -27,7 +27,7 @@ void RotaryEncoder::rising_edge_callback(uint gpio, uint32_t event)
     RotaryEncoder* encoder = 0;
     
     for (uint8_t i=0; i<RotaryEncoder::RotaryEncoderCount; i++) {
-        if (RotaryEncoderList[i]->m_portA == gpio)
+        if (RotaryEncoderList[i] && RotaryEncoderList[i]->m_portA == gpio)
             encoder = RotaryEncoderList[i];
     }
 
