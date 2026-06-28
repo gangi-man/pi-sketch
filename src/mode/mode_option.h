@@ -37,9 +37,12 @@ private:
     void setSpeed(uint8_t speed);
     
 public:
+    /*
     ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
         ModeBase(fgBuffer, bgBuffer),
         m_displayMode(ModeBase::Mode::Sketch) { }
+    */
+    ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer);
     
     ModeBase::Mode mode() override { return ModeBase::Mode::Option; }
         

@@ -14,9 +14,27 @@
 
 
 DisplayElement DisplayElementList[] = {
-//    DisplayElement(
+    DisplayElement(texture_menu_base, 37, 70),
+    DisplayElement(texture_menu_game, 126, 107),
+    DisplayElement(texture_menu_draw, 200, 107),
+    DisplayElement(texture_menu_erase, 47, 140),
+    DisplayElement(texture_menu_no_1, 136, 74),
+    DisplayElement(texture_menu_no_2, 162, 74),    
+    DisplayElement(texture_menu_no_3, 188, 74),    
+    DisplayElement(texture_menu_no_4, 214, 74),    
+    DisplayElement(texture_menu_no_5, 240, 74),    
 };
 
+const size_t DisplayElementListSize = sizeof(DisplayElementList)/sizeof(DisplayElement);
+
+DisplayElement &MenuGameX = DisplayElementList[1];
+DisplayElement &MenuDrawX = DisplayElementList[2];
+DisplayElement &MenuEraseX = DisplayElementList[3];
+DisplayElement &MenuNo1_ = DisplayElementList[4];
+DisplayElement &MenuNo2_ = DisplayElementList[5];
+DisplayElement &MenuNo3_ = DisplayElementList[6];
+DisplayElement &MenuNo4_ = DisplayElementList[7];
+DisplayElement &MenuNo5_ = DisplayElementList[8];
 
 
 ModeOption::DisplayElementX MenuBase = {
@@ -105,6 +123,18 @@ ModeOption::DisplayElementX* DisplayElementXs[DisplayElementXCount] =
     &MenuNo4,
     &MenuNo5
 };
+
+
+ModeOption::aModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
+    ModeBase(fgBuffer, bgBuffer),
+    m_displayMode(ModeBase::Mode::Sketch)
+{
+    printf("** SIZE:%d **\r\n\r\n", DisplayElementListSize);
+    for (int i=0; i<DisplayElementListSize; i++) {
+        DisplayElementList[i].setBuffer(fgBuffer);
+    }
+}
+
 
 
 void ModeOption::drawOptionImage(DisplayElementX& displayElement, bool blinkUpdate, bool blinkState)
@@ -247,6 +277,7 @@ void ModeOption::setSpeed(uint8_t speed)
 
 void ModeOption::updateScreen()
 {
+#if 0
     static bool blinkState = true;
 
     bool blinkUpdate = false;
@@ -259,6 +290,10 @@ void ModeOption::updateScreen()
 
     for (uint i=0; i<DisplayElementXCount; i++)
         drawOptionImage(*DisplayElementXs[i], blinkUpdate, blinkState);
+#endif
+    for (int i=0; i<DisplayElementListSize; i++) {
+        DisplayElementList[i].update();
+    }
 }
 
 
@@ -281,6 +316,6 @@ void ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
     if (m_cursorY >= MenuMaxY)
         m_cursorY = MenuMaxY;
 
-    updateOverlap(enter);
+    // updateOverlap(enter);
     updateScreen();
 }

@@ -46,7 +46,8 @@ void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t 
                     color = inverseColor(color);
 
                 //printf("L %02x\r\n", color);
-                buffer->setPixel(x, y, color);
+                if (color)
+                    buffer->setPixel(x, y, color);
                 point++;
             }
         } else {
@@ -61,7 +62,8 @@ void Texture::draw(FrameBufferType* buffer, Data& data, int16_t startX, int16_t 
                 int16_t x = point % data.width + startX;
                 int16_t y = point / data.width + startY;
 
-                buffer->setPixel(x, y, color);
+                if (color)
+                    buffer->setPixel(x, y, color);
                 point++;
             }
         }
