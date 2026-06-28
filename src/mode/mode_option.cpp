@@ -1,6 +1,6 @@
 #include "mode_option.h"
 
-#include "draw_graphics.h"
+//#include "draw_graphics.h"
 #include "mode_controller.h"
 
 #include "graphics/texture.h"
@@ -36,7 +36,7 @@ DisplayElement &MenuNo3_ = DisplayElementList[6];
 DisplayElement &MenuNo4_ = DisplayElementList[7];
 DisplayElement &MenuNo5_ = DisplayElementList[8];
 
-
+#if 0
 ModeOption::DisplayElementX MenuBase = {
     .pixel_data = &PixelData_menu,
     .x = 37,
@@ -111,6 +111,7 @@ ModeOption::DisplayElementX MenuNo5 = {
 
 constexpr uint32_t DisplayElementXCount = 9;
 
+
 ModeOption::DisplayElementX* DisplayElementXs[DisplayElementXCount] =
 {
     &MenuBase,
@@ -123,6 +124,7 @@ ModeOption::DisplayElementX* DisplayElementXs[DisplayElementXCount] =
     &MenuNo4,
     &MenuNo5
 };
+#endif
 
 
 ModeOption::ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
@@ -137,6 +139,7 @@ ModeOption::ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
 
 void ModeOption::drawOptionImage(DisplayElementX& displayElement, bool blinkUpdate, bool blinkState)
 {
+#if 0
     if (blinkUpdate && displayElement.blink) {
         if (blinkState)
             DrawGraphics<Video::Width, Video::Height>::putPixelData(fgBuffer(),
@@ -165,12 +168,14 @@ void ModeOption::drawOptionImage(DisplayElementX& displayElement, bool blinkUpda
                                                             true,
                                                             displayElement.inverse);
     displayElement.drawn = true;
+#endif
 }
 
 void ModeOption::enterMode()
 {
     fgBuffer()->clear(0x00);
 
+#if 0
     for(uint32_t i=0; i<DisplayElementXCount; i++)
         DisplayElementXs[i]->drawn = false;
 
@@ -199,10 +204,34 @@ void ModeOption::enterMode()
     MenuBase.callback = [] {
     };
     setSpeed(ModeController::getInstance()->cursorSpeed());
+#endif
+    MenuGameX.setCallback([] {
+        printf("GAME CB!!!!\r\n");
+        ModeController::getInstance()->setNextMode(ModeBase::Mode::Game);
+    });
+    
+    MenuDrawX.setCallback([] {
+        ModeController::getInstance()->setNextMode(ModeBase::Mode::Sketch);
+    });
+    MenuEraseX.setCallback([] {
+        ModeController::getInstance()->setShouldEraseFrontBuffer(true);
+        ModeController::getInstance()->setShouldEraseBackBuffer(true);
+        ModeController::getInstance()->setNextMode(ModeController::getInstance()->previousMode());
+    });
+
+    MenuNo1_.setCallback([this] { setSpeed(1); });
+    MenuNo2_.setCallback([this] { setSpeed(2); });
+    MenuNo3_.setCallback([this] { setSpeed(3); });
+    MenuNo4_.setCallback([this] { setSpeed(4); });
+    MenuNo5_.setCallback([this] { setSpeed(5); });
+
+    for (int i=0; i<DisplayElementListSize; i++)
+        DisplayElementList[i].setDirty();
 }
 
 uint32_t ModeOption::findNearestDisplayElementX()
 {
+#if 0
     uint32_t found = 0;
     uint32_t distance = UINT32_MAX;
     for (uint32_t i=1; i<DisplayElementXCount; i++)
@@ -225,6 +254,8 @@ uint32_t ModeOption::findNearestDisplayElementX()
     }
 
     return found;
+#endif
+    return 0;
 }
 
 void ModeOption::updateOverlap(bool enterButton)
@@ -260,9 +291,13 @@ void ModeOption::updateOverlap(bool enterButton)
     }
 
     for (int i=1; i<DisplayElementListSize; i++) {
-        if (i==nearestIndex)
+        if (i==nearestIndex) {
             DisplayElementList[i].setBlink(true);
-        else
+            if (enterButton) {
+                printf("!CALLBAKCK %d\r\n", i);
+                DisplayElementList[i].invokeCallback();
+            }
+        } else
             DisplayElementList[i].setBlink(false);
     }
 }
@@ -270,11 +305,14 @@ void ModeOption::updateOverlap(bool enterButton)
 void ModeOption::setSpeed(uint8_t speed)
 {
     const uint MenuNo1Index = 4;
-    
+
     ModeController::getInstance()->setCursorSpeed(speed);
+
+#if 0
     for (uint i=MenuNo1Index; i<DisplayElementXCount; i++) {
-        DisplayElementXs[i]->drawn = false;
-        DisplayElementXs[i]->inverse = false;
+        //DisplayElementXs[i]->drawn = false;
+        //DisplayElementXs[i]->inverse = false;
+        DisplayElementList[i]
     }
     
     switch (speed) {
@@ -294,6 +332,7 @@ void ModeOption::setSpeed(uint8_t speed)
         MenuNo5.inverse = true;
         break;
     }
+#endif
 }
 
 void ModeOption::updateScreen()

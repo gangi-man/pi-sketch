@@ -27,12 +27,14 @@ public:
     void setBuffer(FrameBufferType* buffer) { m_buffer = buffer; }
     void setCallback(std::function<void(void)> callbak) { m_callback = callbak; }
     void setPosition(int16_t x, int16_t y);
+    void setDirty() { m_dirty = true; }
     void setShow(bool show);
     void setInverse(bool inverse);
     void setBlink(bool blink);
 
     bool isOverlap(int16_t x, int16_t y);
     int32_t distance(int16_t x, int16_t y);
+    void invokeCallback();
 
     void update();
 };
