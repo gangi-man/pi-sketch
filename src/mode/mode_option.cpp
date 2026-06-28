@@ -24,7 +24,7 @@ DisplayElement DisplayElementList[] = {
     DisplayElement(texture_menu_no_5, 240, 74),    
 };
 
-const size_t DisplayElementListSize = sizeof(DisplayElementList)/sizeof(DisplayElement);
+const int DisplayElementListSize = sizeof(DisplayElementList)/sizeof(DisplayElement);
 
 DisplayElement &MenuGameX = DisplayElementList[1];
 DisplayElement &MenuDrawX = DisplayElementList[2];
@@ -77,7 +77,7 @@ void ModeOption::enterMode()
 
 void ModeOption::updateOverlap(bool enterButton)
 {
-    int nearestIndex;
+    int nearestIndex = 1;
     int32_t distance = INT32_MAX;
     for (int i=1; i<DisplayElementListSize; i++) {
         int32_t d = DisplayElementList[i].distance(m_cursorX, m_cursorY);
@@ -106,11 +106,10 @@ void ModeOption::updateOverlap(bool enterButton)
 
 void ModeOption::setSpeed(uint8_t speed)
 {
-    const uint MenuNo1Index = 4;
-
     ModeController::getInstance()->setCursorSpeed(speed);
 
 #if 0
+    const uint MenuNo1Index = 4;
     for (uint i=MenuNo1Index; i<DisplayElementXCount; i++) {
         //DisplayElementXs[i]->drawn = false;
         //DisplayElementXs[i]->inverse = false;
