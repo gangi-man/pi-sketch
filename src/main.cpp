@@ -15,11 +15,11 @@
 
 //#include "video_configuration.h"
 //#include "frame_buffer.h"
-#include "draw_graphics.h"
+//#include "draw_graphics.h"
 #include "button.h"
 #include "rotary_encoder.h"
 
-#include "pixel_data.h"
+//#include "pixel_data.h"
 
 
 #include "mode/mode_controller.h"

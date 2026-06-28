@@ -22,8 +22,9 @@ class DisplayElement {
     
     std::function<void(void)> m_callback;
 public:
-    DisplayElement(Texture::Data &texture, FrameBufferType* buffer, int16_t x, int16_t y);
+    DisplayElement(Texture::Data &texture, int16_t x, int16_t y);
 
+    void setBuffer(FrameBufferType* buffer) { m_buffer = buffer; }
     void setPosition(int16_t x, int16_t y);
     void setShow(bool show);
     void setInverse(bool inverse);

@@ -3,15 +3,14 @@
 #include "pico/stdlib.h"
 
 
-DisplayElement::DisplayElement(Texture::Data &texture, FrameBufferType* buffer, int16_t x, int16_t y) :
+DisplayElement::DisplayElement(Texture::Data &texture, int16_t x, int16_t y) :
     m_x(x),
     m_y(y),
     m_show(true),
     m_inverse(false),
     m_dirty(true),
     m_lastBlinkTime(0),
-    m_texture(texture),
-    m_buffer(buffer)
+    m_texture(texture)
 {
 }
 
