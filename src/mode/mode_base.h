@@ -1,6 +1,5 @@
 #pragma once
 #include "graphics/frame_buffer.h"
-#include "mode_common_data.h"
 
 #include <stdint.h>
 #include <stdio.h>

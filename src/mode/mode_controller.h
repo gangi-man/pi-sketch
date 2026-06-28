@@ -1,5 +1,4 @@
 #pragma once
-#include "mode_common_data.h"
 #include "mode_base.h"
 
 

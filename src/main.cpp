@@ -13,13 +13,8 @@
 #include "dvi_serialiser.h"
 #include "common_dvi_pin_configs.h"
 
-//#include "video_configuration.h"
-//#include "frame_buffer.h"
-//#include "draw_graphics.h"
-#include "button.h"
-#include "rotary_encoder.h"
-
-//#include "pixel_data.h"
+#include "devices/button.h"
+#include "devices/rotary_encoder.h"
 
 
 #include "mode/mode_controller.h"
@@ -28,8 +23,7 @@
 #define DVI_TIMING dvi_timing_640x480p_60hz
 
 
-
-#include "mode/mode_common_data.h"
+//#include "mode/mode_common_data.h"
 
 Button ButtonDismiss(20);
 Button ButtonEnter(26);

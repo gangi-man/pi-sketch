@@ -18,8 +18,8 @@ include_directories(
 
 add_executable( ${PROJECT_NAME}
 	main.cpp
-	rotary_encoder.cpp
-	button.cpp
+	devices/rotary_encoder.cpp
+	devices/button.cpp
 	graphics/texture.cpp
 	graphics/display_element.cpp
 	mode/mode_controller.cpp
