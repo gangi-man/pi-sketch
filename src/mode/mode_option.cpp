@@ -68,6 +68,8 @@ void ModeOption::enterMode()
     MenuNo4_.setCallback([this] { setSpeed(4); });
     MenuNo5_.setCallback([this] { setSpeed(5); });
 
+    setSpeed(ModeController::getInstance()->cursorSpeed());
+
     for (int i=0; i<DisplayElementListSize; i++)
         DisplayElementList[i].setDirty();
 }
@@ -106,32 +108,12 @@ void ModeOption::setSpeed(uint8_t speed)
 {
     ModeController::getInstance()->setCursorSpeed(speed);
 
-#if 0
-    const uint MenuNo1Index = 4;
-    for (uint i=MenuNo1Index; i<DisplayElementXCount; i++) {
-        //DisplayElementXs[i]->drawn = false;
-        //DisplayElementXs[i]->inverse = false;
-        DisplayElementList[i]
+    for (int index=4; index<DisplayElementListSize; index++) {
+        if (speed == (index-3))
+            DisplayElementList[index].setInverse(true);
+        else
+            DisplayElementList[index].setInverse(false);
     }
-    
-    switch (speed) {
-    case 1:
-        MenuNo1.inverse = true;
-        break;
-    case 2:
-        MenuNo2.inverse = true;
-        break;
-    case 3:
-        MenuNo3.inverse = true;
-        break;
-    case 4:
-        MenuNo4.inverse = true;
-        break;
-    case 5:
-        MenuNo5.inverse = true;
-        break;
-    }
-#endif
 }
 
 void ModeOption::updateScreen()
