@@ -68,11 +68,33 @@ void DisplayElement::setInverse(bool inverse)
 void DisplayElement::setBlink(bool blink)
 {
     if (blink) {
+        if (m_lastBlinkTime != 0)
+            return;
+
         m_lastBlinkTime = time_us_64();
         m_show = true;
     } else {
+        if (m_lastBlinkTime == 0)
+            return;
+
         m_lastBlinkTime = 0;
         m_show = true;
         m_dirty = true;
     }
+}
+
+bool DisplayElement::isOverlap(int16_t x, int16_t y)
+{
+    if ((m_x < x) && (x < m_x+m_texture.width) &&
+        (m_y < y) && (y < m_y+m_texture.height))
+        return true;
+
+    return false;
+}
+
+int32_t DisplayElement::distance(int16_t x, int16_t y)
+{
+    int16_t cx = m_x + m_texture.width / 2;
+    int16_t cy = m_y + m_texture.height /2;
+    return (x-cx)*(x-cx) + (y-cy)*(y-cy);
 }

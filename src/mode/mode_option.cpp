@@ -125,7 +125,7 @@ ModeOption::DisplayElementX* DisplayElementXs[DisplayElementXCount] =
 };
 
 
-ModeOption::aModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
+ModeOption::ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
     ModeBase(fgBuffer, bgBuffer),
     m_displayMode(ModeBase::Mode::Sketch)
 {
@@ -134,8 +134,6 @@ ModeOption::aModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
         DisplayElementList[i].setBuffer(fgBuffer);
     }
 }
-
-
 
 void ModeOption::drawOptionImage(DisplayElementX& displayElement, bool blinkUpdate, bool blinkState)
 {
@@ -231,6 +229,7 @@ uint32_t ModeOption::findNearestDisplayElementX()
 
 void ModeOption::updateOverlap(bool enterButton)
 {
+#if 0
     uint32_t found = findNearestDisplayElementX();
     for (uint32_t i=1; i<DisplayElementXCount; i++) {
         DisplayElementX& e = *DisplayElementXs[i];
@@ -243,6 +242,28 @@ void ModeOption::updateOverlap(bool enterButton)
                 e.drawn = false;
             e.blink = false;
         }
+    }
+#endif
+    int nearestIndex;
+    int32_t distance = INT32_MAX;
+    for (int i=1; i<DisplayElementListSize; i++) {
+        int32_t d = DisplayElementList[i].distance(m_cursorX, m_cursorY);
+        if (d < distance) {
+            distance = d;
+            nearestIndex = i;
+        }
+    }
+
+    for (int i=1; i<DisplayElementListSize; i++) {
+        if (DisplayElementList[i].isOverlap(m_cursorX, m_cursorY))
+            nearestIndex = i;
+    }
+
+    for (int i=1; i<DisplayElementListSize; i++) {
+        if (i==nearestIndex)
+            DisplayElementList[i].setBlink(true);
+        else
+            DisplayElementList[i].setBlink(false);
     }
 }
 
@@ -316,6 +337,6 @@ void ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
     if (m_cursorY >= MenuMaxY)
         m_cursorY = MenuMaxY;
 
-    // updateOverlap(enter);
+    updateOverlap(enter);
     updateScreen();
 }
