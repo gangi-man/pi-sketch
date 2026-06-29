@@ -55,7 +55,7 @@ void DviDriver::initialize()
 
 void DviDriver::updateScanlines(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer)
 {
-    uint8_t line_buffer[Video::Width];
+    static uint8_t line_buffer[Video::Width];
     uint8_t* scanline;
     
     for (uint y=0; y<Video::Height; y++) {
