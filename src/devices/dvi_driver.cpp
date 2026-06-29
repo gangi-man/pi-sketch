@@ -55,14 +55,13 @@ void DviDriver::initialize()
 
 void DviDriver::updateScanlines(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer)
 {
-    static uint8_t line_buffer[Video::Width];
     uint8_t* scanline;
     
     for (uint y=0; y<Video::Height; y++) {
-        bgBuffer->copyScanline(line_buffer, y);
-        fgBuffer->copyScanline(line_buffer, y, true);
+        bgBuffer->copyScanline(m_lineBuffer, y);
+        fgBuffer->copyScanline(m_lineBuffer, y, true);
         
-        scanline = line_buffer;
+        scanline = m_lineBuffer;
         queue_add_blocking_u32(&m_dvi.q_colour_valid, &scanline);
         queue_remove_blocking_u32(&m_dvi.q_colour_free, &scanline);
     }

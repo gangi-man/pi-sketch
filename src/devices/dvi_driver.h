@@ -3,12 +3,7 @@
 #include "pico/stdlib.h"
 #include "pico/multicore.h"
 #include "hardware/clocks.h"
-#include "hardware/irq.h"
-#include "hardware/sync.h"
-#include "hardware/gpio.h"
 #include "hardware/vreg.h"
-
-
 #include "dvi.h"
 #include "dvi_serialiser.h"
 #include "common_dvi_pin_configs.h"
@@ -18,7 +13,8 @@
 class DviDriver {
     static void core1_main();
 
-    struct dvi_inst m_dvi;
+    dvi_inst m_dvi;
+    uint8_t m_lineBuffer[Video::Width];
     
 public:
     static DviDriver* getInstance();
