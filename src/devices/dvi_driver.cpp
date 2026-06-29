@@ -28,13 +28,6 @@ void DviDriver::core1_main()
 }
 
 
-static volatile int cb_counter = 0;
-void scan_callback()
-{
-    cb_counter++;
-}
-
-
 void DviDriver::initialize()
 {
     vreg_set_voltage(VREG_VSEL);
