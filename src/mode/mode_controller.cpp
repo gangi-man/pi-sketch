@@ -37,8 +37,7 @@ ModeBase* ModeController::modeToPointer(ModeBase::Mode mode)
 
 ModeController::ModeController()
     : m_cursorSpeed(3),
-      m_shouldEraseFrontBuffer(true),
-      m_shouldEraseBackBuffer(true),
+      m_shouldReset(true),
       m_currentMode(ModeBase::Mode::Sketch),
       m_previousMode(ModeBase::Mode::Sketch),
       m_nextMode(ModeBase::Mode::Sketch)

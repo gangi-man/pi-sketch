@@ -8,8 +8,9 @@ class ModeController {
     
     uint8_t m_cursorSpeed;
 
-    bool m_shouldEraseFrontBuffer;
-    bool m_shouldEraseBackBuffer;
+    //bool m_shouldEraseFrontBuffer;
+    //bool m_shouldEraseBackBuffer;
+    bool m_shouldReset;
 
     ModeBase::Mode m_currentMode;
     ModeBase::Mode m_previousMode;
@@ -21,11 +22,13 @@ public:
 
     ModeController();
 
-    bool shouldEraseFrontBuffer() { return m_shouldEraseFrontBuffer; }
-    bool shouldEraseBackBuffer() { return m_shouldEraseBackBuffer; }
+    //bool shouldEraseFrontBuffer() { return m_shouldEraseFrontBuffer; }
+    //bool shouldEraseBackBuffer() { return m_shouldEraseBackBuffer; }
 
-    void setShouldEraseFrontBuffer(bool erase) { m_shouldEraseFrontBuffer = erase; }
-    void setShouldEraseBackBuffer(bool erase) { m_shouldEraseBackBuffer = erase; }
+    // void setShouldEraseFrontBuffer(bool erase) { m_shouldEraseFrontBuffer = erase; }
+    // void setShouldEraseBackBuffer(bool erase) { m_shouldEraseBackBuffer = erase; }
+    bool shouldReset() { return m_shouldReset; }
+    void setShouldReset(bool reset) { m_shouldReset = reset; }
 
     uint8_t cursorSpeed() { return m_cursorSpeed; }
     void setCursorSpeed(uint8_t speed) {

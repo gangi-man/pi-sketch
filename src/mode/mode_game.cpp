@@ -69,6 +69,12 @@ void ModeGame::expandStage()
 
 void ModeGame::enterMode() {
     fgBuffer()->clear();
+
+    if (ModeController::getInstance()->shouldReset()) {
+        expandStage();
+        m_status = Playing;
+        ModeController::getInstance()->setShouldReset(false);
+    }
 }
 
 ModeGame::ModeGame(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :

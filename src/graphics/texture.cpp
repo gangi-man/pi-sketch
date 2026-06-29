@@ -32,7 +32,6 @@ void Texture::draw(FrameBufferType* buffer, const Data& data, int16_t startX, in
                 if (inverse)
                     color = inverseColor(color);
 
-                //printf("L %02x\r\n", color);
                 if (color)
                     buffer->setPixel(x, y, color);
                 else if(backgroundColor)
@@ -44,8 +43,6 @@ void Texture::draw(FrameBufferType* buffer, const Data& data, int16_t startX, in
             uint8_t color = data.compressedData[index++];
             if (inverse)
                 color = inverseColor(color);
-
-            //printf("C %02x (%d) h%02x\r\n", color, compressedLength, header);
 
             for (uint16_t i=0; i<compressedLength; i++) {
                 int16_t x = point % data.width + startX;

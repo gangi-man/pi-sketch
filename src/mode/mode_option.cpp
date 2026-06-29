@@ -38,7 +38,6 @@ ModeOption::ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer) :
     ModeBase(fgBuffer, bgBuffer),
     m_displayMode(ModeBase::Mode::Sketch)
 {
-    printf("** SIZE:%d **\r\n\r\n", DisplayElementListSize);
     for (int i=0; i<DisplayElementListSize; i++) {
         DisplayElementList[i].setBuffer(fgBuffer);
     }
@@ -49,16 +48,18 @@ void ModeOption::enterMode()
     fgBuffer()->clear(0x00);
 
     MenuGameX.setCallback([] {
-        printf("GAME CB!!!!\r\n");
+        if (ModeController::getInstance()->previousMode() != Mode::Game)
+            ModeController::getInstance()->setShouldReset(true);
         ModeController::getInstance()->setNextMode(ModeBase::Mode::Game);
     });
     
     MenuDrawX.setCallback([] {
+        if (ModeController::getInstance()->previousMode() != Mode::Sketch)
+            ModeController::getInstance()->setShouldReset(true);
         ModeController::getInstance()->setNextMode(ModeBase::Mode::Sketch);
     });
     MenuEraseX.setCallback([] {
-        ModeController::getInstance()->setShouldEraseFrontBuffer(true);
-        ModeController::getInstance()->setShouldEraseBackBuffer(true);
+        ModeController::getInstance()->setShouldReset(true);
         ModeController::getInstance()->setNextMode(ModeController::getInstance()->previousMode());
     });
 
@@ -96,7 +97,6 @@ void ModeOption::updateOverlap(bool enterButton)
         if (i==nearestIndex) {
             DisplayElementList[i].setBlink(true);
             if (enterButton) {
-                printf("!CALLBAKCK %d\r\n", i);
                 DisplayElementList[i].invokeCallback();
             }
         } else

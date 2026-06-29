@@ -8,9 +8,10 @@
 void ModeSketch::enterMode()
 {
     fgBuffer()->clear(0x00);
-    if (ModeController::getInstance()->shouldEraseBackBuffer()) {
+    
+    if (ModeController::getInstance()->shouldReset()) {
         bgBuffer()->clear(m_backgroundColor);
-        ModeController::getInstance()->setShouldEraseBackBuffer(false);
+        ModeController::getInstance()->setShouldReset(false);
     }
 
     int16_t x, y;
@@ -62,10 +63,8 @@ void ModeSketch::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
     normalizePosition(m_cursorX, m_cursorY, x0, y0);
     normalizePosition(nextCursorX, nextCursorY, x1, y1);
 
-    if (bgBuffer()) {
-        // bgBuffer()->setPixel(x, y, m_drawColor);
+    if (bgBuffer())
         Draw::line(bgBuffer(), x0, y0, x1, y1, m_drawColor);
-    }
 
     m_cursorX = nextCursorX;
     m_cursorY = nextCursorY;
