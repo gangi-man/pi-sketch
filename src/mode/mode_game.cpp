@@ -38,7 +38,6 @@ void ModeGame::gameCheck()
     uint8_t color = bgBuffer()->getPixel(m_cursorX, m_cursorY);
 
     if (color == 0x01c) {
-        printf("OUCH!\r\n");
         m_displayGood.setShow(false);
         m_displayFailed.setShow(true);
         m_status = Failed;

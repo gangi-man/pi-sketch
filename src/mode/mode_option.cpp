@@ -144,4 +144,7 @@ void ModeOption::update(int16_t dx, int16_t dy, bool enter, bool dismiss)
 
     updateOverlap(enter);
     updateScreen();
+
+    if (dismiss)
+        ModeController::getInstance()->setNextMode(ModeController::getInstance()->previousMode());
 }

@@ -54,7 +54,7 @@ Close the enclosure.
    ```
 1. Invoke cmake and build the project
    ```
-   >cmake -DPICO_SDK_PATH=../pico-sdk -S . _B build
+   >cmake -DPICO_SDK_PATH=../pico-sdk -S . -B build
    >cd build
    >make
    ```
