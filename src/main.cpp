@@ -48,11 +48,6 @@ void scan_callback()
     cb_counter++;
 }
 
-inline void wait_until_last_scanline()
-{
-    while ( ((cb_counter*2) % (Video::Height)) != 0)
-        ;
-}
 
 void initialize_dvi()
 {
@@ -90,8 +85,7 @@ void update_scanlines(ModeBase* mode)
         
         scanline = line_buffer;
         queue_add_blocking_u32(&dvi0.q_colour_valid, &scanline);
-        while (queue_try_remove_u32(&dvi0.q_colour_free, &scanline)) {
-        }
+        queue_remove_blocking_u32(&dvi0.q_colour_free, &scanline);
     }
 }
 
@@ -105,7 +99,6 @@ int main() {
         ModeBase* currentModePtr = ModeController::getInstance()->updateMode();
         
         update_scanlines(currentModePtr);
-        wait_until_last_scanline();
 
         bool enterState = ButtonEnter.update();
         bool dismissState = ButtonDismiss.update();
