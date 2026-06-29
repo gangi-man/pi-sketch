@@ -5,10 +5,17 @@
 #include "mode/mode_controller.h"
 
 
-Button ButtonDismiss(20);
-Button ButtonEnter(26);
-RotaryEncoder RotarySwitchLeft(0, 21, 22);
-RotaryEncoder RotarySwitchRight(1, 27, 28);
+constexpr int ButtonDismissPort = 20;
+constexpr int ButtonEnterPort = 26;
+constexpr int RotarySwitchLeftPortA = 21;
+constexpr int RotarySwitchLeftPortB = 22;
+constexpr int RotarySwitchRightPortA = 27;
+constexpr int RotarySwitchRightPortB = 28;
+
+Button ButtonDismiss(ButtonDismissPort);
+Button ButtonEnter(ButtonEnterPort);
+RotaryEncoder RotarySwitchLeft(0, RotarySwitchLeftPortA, RotarySwitchLeftPortB);
+RotaryEncoder RotarySwitchRight(1, RotarySwitchRightPortA, RotarySwitchRightPortB);
 
 
 void initialize_devices()
