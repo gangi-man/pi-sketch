@@ -36,7 +36,6 @@ int main() {
     while(true) {
         ModeBase* currentModePtr = ModeController::getInstance()->updateMode();
         
-        //update_scanlines(currentModePtr);
         DviDriver::getInstance()->updateScanlines(currentModePtr->fgBuffer(),
                                                   currentModePtr->bgBuffer());
 
