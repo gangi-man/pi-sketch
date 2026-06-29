@@ -68,6 +68,9 @@ uint8_t FrameBuffer<WIDTH, HEIGHT>::getPixel(uint16_t x, uint16_t y)
     return m_buffer[y][x];
 }
 
+//
+// If transparent is true, copyScanline treats 0x00 as a transparent pixel and doesn't change the existing color.
+//
 template<int WIDTH, int HEIGHT>
 void FrameBuffer<WIDTH, HEIGHT>::copyScanline(uint8_t* scanline, uint16_t y, bool transparent)
 {
