@@ -22,11 +22,6 @@ public:
 
     ModeController();
 
-    //bool shouldEraseFrontBuffer() { return m_shouldEraseFrontBuffer; }
-    //bool shouldEraseBackBuffer() { return m_shouldEraseBackBuffer; }
-
-    // void setShouldEraseFrontBuffer(bool erase) { m_shouldEraseFrontBuffer = erase; }
-    // void setShouldEraseBackBuffer(bool erase) { m_shouldEraseBackBuffer = erase; }
     bool shouldReset() { return m_shouldReset; }
     void setShouldReset(bool reset) { m_shouldReset = reset; }
 
