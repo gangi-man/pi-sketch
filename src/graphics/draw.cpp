@@ -21,8 +21,8 @@ void Draw::line(FrameBufferType* buffer, int16_t x0, int16_t y0, int16_t x1, int
     }
 
     int16_t dx = x1 - x0;
-    int16_t dy = y1 - y0;
-    int16_t yStep = (y1 > y0) ? 1 : 0;
+    int16_t dy = abs(y1 - y0);
+    int16_t yStep = (y1 > y0) ? 1 : -1;
     int16_t diff = dx / 2;
 
     int16_t y = y0;
