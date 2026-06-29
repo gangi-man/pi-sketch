@@ -1,0 +1,29 @@
+#pragma once
+#include "mode_base.h"
+#include <functional>
+#include <stdint.h>
+
+
+class ModeOption : public ModeBase {
+public:
+    static const uint64_t BlinkIntervalUS = 500*1000;
+
+    int16_t m_cursorX;
+    int16_t m_cursorY;
+
+    ModeBase::Mode m_displayMode;
+
+private:
+    void updateScreen();
+
+    void updateOverlap(bool enterButton);
+    void setSpeed(uint8_t speed);
+    
+public:
+    ModeOption(FrameBufferType* fgBuffer, FrameBufferType* bgBuffer);
+    
+    ModeBase::Mode mode() override { return ModeBase::Mode::Option; }
+        
+    void update(int16_t dx, int16_t dy, bool enter, bool dismiss) override;
+    void enterMode() override;
+};

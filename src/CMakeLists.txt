@@ -18,10 +18,19 @@ include_directories(
 
 add_executable( ${PROJECT_NAME}
 	main.cpp
-	rotary_encoder.cpp
-	button.cpp
-	sketchpad.cpp
+	devices/button.cpp
+	devices/dvi_driver.cpp
+	devices/rotary_encoder.cpp
+	graphics/draw.cpp
+	graphics/texture.cpp
+	graphics/display_element.cpp
+	mode/mode_controller.cpp
+	mode/mode_game.cpp
+	mode/mode_option.cpp
+	mode/mode_sketchpad.cpp
 	)
+
+target_include_directories( ${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 target_link_libraries( ${PROJECT_NAME}
        	pico_stdlib

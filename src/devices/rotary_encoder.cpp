@@ -1,9 +1,11 @@
 #include "rotary_encoder.h"
+
 #include "hardware/gpio.h"
+#include "hardware/sync.h"
 #include <stdio.h>
 
 
-RotaryEncoder* RotaryEncoder::RotaryEncoderList[RotaryEncoder::RotaryEncoderCount];
+RotaryEncoder* RotaryEncoder::RotaryEncoderList[RotaryEncoder::RotaryEncoderCount] = {};
 
 
 void RotaryEncoder::register_interrupt(uint8_t encoderNumber, RotaryEncoder* encoder)
@@ -25,7 +27,7 @@ void RotaryEncoder::rising_edge_callback(uint gpio, uint32_t event)
     RotaryEncoder* encoder = 0;
     
     for (uint8_t i=0; i<RotaryEncoder::RotaryEncoderCount; i++) {
-        if (RotaryEncoderList[i]->m_portA == gpio)
+        if (RotaryEncoderList[i] && RotaryEncoderList[i]->m_portA == gpio)
             encoder = RotaryEncoderList[i];
     }
 
@@ -47,4 +49,14 @@ void RotaryEncoder::initialize()
     gpio_set_dir(m_portB, GPIO_IN);
 
     register_interrupt(m_id, this);
+}
+
+int16_t RotaryEncoder::takeValue()
+{
+    uint32_t flags = save_and_disable_interrupts();
+    int16_t value = m_value;
+    m_value = 0;
+    restore_interrupts(flags);
+
+    return value;
 }
