@@ -19,6 +19,7 @@ include_directories(
 add_executable( ${PROJECT_NAME}
 	main.cpp
 	devices/button.cpp
+	devices/dvi_driver.cpp
 	devices/rotary_encoder.cpp
 	graphics/draw.cpp
 	graphics/texture.cpp

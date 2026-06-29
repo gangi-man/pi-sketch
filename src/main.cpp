@@ -1,26 +1,8 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include "pico/stdlib.h"
-#include "pico/multicore.h"
-#include "hardware/clocks.h"
-#include "hardware/irq.h"
-#include "hardware/sync.h"
-#include "hardware/gpio.h"
-#include "hardware/vreg.h"
-
-#include "dvi.h"
-#include "dvi_serialiser.h"
-#include "common_dvi_pin_configs.h"
-
 #include "devices/button.h"
+#include "devices/dvi_driver.h"
 #include "devices/rotary_encoder.h"
-
-
 #include "mode/mode_controller.h"
-
-#define VREG_VSEL VREG_VOLTAGE_1_20
-#define DVI_TIMING dvi_timing_640x480p_60hz
 
 
 Button ButtonDismiss(20);
@@ -29,44 +11,10 @@ RotaryEncoder RotarySwitchLeft(0, 21, 22);
 RotaryEncoder RotarySwitchRight(1, 27, 28);
 
 
-struct dvi_inst dvi0;
-
-void core1_main()
+void initialize_devices()
 {
-    dvi_register_irqs_this_core(&dvi0, DMA_IRQ_0);
-    while (queue_is_empty(&dvi0.q_colour_valid))
-        __wfe();
-
-    dvi_start(&dvi0);
-    dvi_scanbuf_main_8bpp(&dvi0);
-}
-
-
-static volatile int cb_counter = 0;
-void scan_callback()
-{
-    cb_counter++;
-}
-
-
-void initialize_dvi()
-{
-    vreg_set_voltage(VREG_VSEL);
-    sleep_ms(10);
-    set_sys_clock_khz(DVI_TIMING.bit_clk_khz, true);
-
-    setup_default_uart();
-
-    dvi0.timing = &DVI_TIMING;
-    dvi0.ser_cfg = DVI_DEFAULT_SERIAL_CONFIG;
-    dvi0.scanline_callback = scan_callback;
-    dvi_init(&dvi0, next_striped_spin_lock_num(), next_striped_spin_lock_num());
-
-    multicore_launch_core1(core1_main);
-}
-
-void initialize_switches()
-{
+    DviDriver::getInstance()->initialize();
+    
     RotarySwitchLeft.initialize();
     RotarySwitchRight.initialize();
 
@@ -74,31 +22,16 @@ void initialize_switches()
     ButtonEnter.initialize();
 }
 
-void update_scanlines(ModeBase* mode)
-{
-    uint8_t line_buffer[Video::Width];
-    uint8_t* scanline;
-    
-    for (uint y=0; y<Video::Height; y++) {
-        mode->bgBuffer()->copyScanline(line_buffer, y);
-        mode->fgBuffer()->copyScanline(line_buffer, y, true);
-        
-        scanline = line_buffer;
-        queue_add_blocking_u32(&dvi0.q_colour_valid, &scanline);
-        queue_remove_blocking_u32(&dvi0.q_colour_free, &scanline);
-    }
-}
-
-
 int main() {
     stdio_init_all();
-    initialize_dvi();
-    initialize_switches();
+    initialize_devices();
 
     while(true) {
         ModeBase* currentModePtr = ModeController::getInstance()->updateMode();
         
-        update_scanlines(currentModePtr);
+        //update_scanlines(currentModePtr);
+        DviDriver::getInstance()->updateScanlines(currentModePtr->fgBuffer(),
+                                                  currentModePtr->bgBuffer());
 
         bool enterState = ButtonEnter.update();
         bool dismissState = ButtonDismiss.update();
