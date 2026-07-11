@@ -2,6 +2,8 @@
 
 <img src="images/pisketch-body.jpg" height="260px"> <img src="images/sketch-sample1.jpg" height="260px">
 
+[![I made the digital Etch A Sketch](https://markdown-videos-api.jorgenkh.no/url?url=https%3A%2F%2Fyoutu.be%2FGE2zEkRLejE)](https://youtu.be/GE2zEkRLejE)
+
 [video](https://x.com/gangi_man/status/2064317082221830599)
 
 ## Overview
